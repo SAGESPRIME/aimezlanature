@@ -52,3 +52,4 @@ commentaire à l'endroit du code concerné.
 `npm audit --omit=dev` : 0 vulnérabilité (contrôlé en CI, niveau high). Studio : 2 failles « high »
 résiduelles dans l'outillage de build de la CLI Sanity (`js-yaml` via `@vercel/frameworks`), sans
 exposition à l'exécution (le Studio publié est statique).
+- Export Excel des tableaux du Studio : cellules texte commençant par = + - @ préfixées d'une apostrophe (injection de formule, revue du 2026-11-30) — `studio/tableaux/csv.ts`, `tests/csv.test.mjs`.

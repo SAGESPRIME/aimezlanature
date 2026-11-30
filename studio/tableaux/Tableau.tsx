@@ -8,6 +8,7 @@
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { useClient } from 'sanity';
 import { useRouter } from 'sanity/router';
+import { fichierCsv } from './csv';
 
 export type Ligne = { _id: string; _type: string } & Record<string, any>;
 
@@ -92,14 +93,11 @@ export function Tableau(props: {
   const somme = props.montant ? visibles.reduce((s, l) => s + (props.montant!(l) || 0), 0) : null;
 
   const exporter = () => {
-    const cellule = (v: unknown) => {
-      const s = v == null ? '' : typeof v === 'number' ? String(v).replace('.', ',') : String(v);
-      return /[;"\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-    };
-    const csv = [props.colonnes.map((c) => cellule(c.titre)).join(';')]
-      .concat(visibles.map((l) => props.colonnes.map((c) => cellule(c.valeur(l))).join(';')))
-      .join('\r\n');
-    const url = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
+    const csv = fichierCsv(
+      props.colonnes.map((c) => c.titre),
+      visibles.map((l) => props.colonnes.map((c) => c.valeur(l)))
+    );
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
     const a = document.createElement('a');
     a.href = url;
     a.download = `${props.fichier}-${new Date().toISOString().slice(0, 10)}.csv`;
