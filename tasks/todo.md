@@ -2,6 +2,31 @@
 
 ---
 
+# ✅ EN LIGNE — aimezlanature.fr sert le nouveau site depuis le 2026-11-30
+
+- PR #8 fusionnée dans `master` ; site-prod (Coolify `c720xskr2qygomdkr1mt9zmx`) sur
+  `master`, domaines aimezlanature.fr + www ; recette et Studio sur `master`.
+- DNS chez **Namecheap** : `A @` et `www` → 178.105.216.119 (ancien WordPress :
+  49.12.107.224 — retour arrière = remettre cette IP). Emails chez Zoho (MX inchangés) ;
+  `cp` et `ebook` restent sur l'ancien serveur.
+- Contrôles : en-têtes prod conformes, 232/232 redirections, robots ouvert, sitemap 200.
+- `ENVOIS_AUTOMATIQUES=1` déplacé de la recette vers la prod ; webhook Sanity
+  « Reconstruire le site (prod) » → /api/reconstruction (secret posé dans site-prod).
+- Commande réelle ALN-RMWR4FHX (24,80 €, cs_live) : fiche commande + fiche client créées,
+  confirmation envoyée ; à rembourser dans Stripe et passer « Annulée ».
+
+## Reste à faire
+- [ ] J+1 : Search Console + Bing Webmaster → `https://aimezlanature.fr/sitemap-index.xml`.
+- [ ] Débrancher le déploiement Git du projet Vercel « aimezlanatureseo ».
+- [ ] Marchand : supprimer le jeton Sanity administrateur temporaire (formulaire du 30/11) ;
+      décocher « Build » sur SANITY_WRITE_TOKEN / COOLIFY_DEPLOY_TOKEN / STRIPE_WEBHOOK_SECRET
+      / EMAILIT_API_KEY de site-prod et retirer leurs copies « Preview Deployments ».
+- [ ] WordPress 49.12.107.224 : garder 30 jours, sauvegarder, puis éteindre (sauf `cp`/`ebook`).
+- [ ] J+30 : webhook Stripe en refus des sessions sans `metadata.source`.
+- [ ] Articles priorité 3 ; emailing (213 clients « autorisés », export depuis le Studio).
+
+---
+
 # ⏸️ REPRENDRE ICI — recette en ligne sur Coolify, contenu dans Sanity (2026-11-23)
 
 Branche `claude/busy-albattani-hdkhlq`. Tout ce qui suit est **fait et vérifié dans le dépôt** ;
