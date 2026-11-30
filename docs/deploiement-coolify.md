@@ -58,7 +58,13 @@ Renseigner `https://aimezlanature.fr,https://www.aimezlanature.fr`. Coolify obti
 Let's Encrypt. La redirection `www` → domaine nu (301) est faite par `server.mjs`, pas besoin de règle.
 Activer la compression (gzip) de Traefik dans les réglages de l'application.
 
-### Seconde barrière anti-abus (Traefik)
+### Limite de débit globale (dans le site)
+
+Depuis le 2026-11-30, `server.mjs` limite chaque IP à une réserve de 200 requêtes rechargée de
+20 par seconde, sur tout le site (robots trop gourmands) : 429 + `Retry-After` au-delà. Rien à
+régler dans Coolify. Les labels Traefik ci-dessous restent une option.
+
+### Seconde barrière anti-abus (Traefik, optionnelle)
 
 Le limiteur applicatif bloque déjà la rafale parallèle (`npm run check:ratelimit` au vert). Pour
 couper l'abus **avant** qu'il atteigne Node, ajouter dans « Container Labels » de `site-prod`
