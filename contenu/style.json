@@ -1,18 +1,97 @@
 {
-  "_doc": "Règles d'écriture humaine des articles (skill .claude/skills/ecriture-blog, d'après Wikipédia « Signs of AI writing », WP:AISIGNS). Contrôlées par scripts/check-style.mjs : ERREUR pour un brouillon (un nouvel article doit être propre), SIGNALEMENT pour un article publié. Les motifs sont des expressions régulières (drapeaux giu) ; « mot » ajoute des bornes de mot compatibles avec les accents ; les apostrophes s'écrivent ['’].",
+  "_doc": "Règles d'écriture humaine des articles (skill .claude/skills/ecriture-blog, d'après Wikipédia « Signs of AI writing », WP:AISIGNS). Contrôlées par scripts/check-style.mjs : ERREUR pour un brouillon (un nouvel article doit être propre), SIGNALEMENT pour un article publié. Les motifs sont des expressions régulières (drapeaux giu) ; « mot » ajoute des bornes de mot compatibles avec les accents ; les apostrophes s'écrivent ['’]. Règle 11 (vigilance) : charte de vocabulaire rassurant du 01/12/2026.",
   "regles": [
-    { "id": "vocabulaire-ia", "regle": 1, "mot": true, "motif": "crucia(l|le|ux|les)|méticuleu(x|se|ses|sement)|pierre angulaire|incontournables?|révolutionnaires?|sans précédent|tapisserie|véritables? (allié|trésor|atout|joyau|révolution)|un véritable|une véritable|en (constante|perpétuelle) évolution|à l['’]ère (de|du|d['’]\\p{L}+)|dans le monde (actuel|d['’]aujourd['’]hui|trépidant)|de nos jours", "raison": "Vocabulaire typique des textes générés : dire le fait précis à la place." },
-    { "id": "vocabulaire-ia-verbes", "regle": 1, "mot": true, "motif": "plong(eons|ez|er|e) (dans|au cœur)|plongée au cœur|témoign(e|ent|ant) (de|du|d['’]\\p{L}+)|(mettre|met|mettent|mis|mise) en (lumière|exergue|avant l['’]importance)|souligne(r|nt)? l['’]importance|joue(nt)? un rôle (clé|essentiel|crucial|central|majeur)", "raison": "Tournure de remplissage : dire directement ce qui se passe." },
-    { "id": "vocabulaire-ia-anglais", "regle": 1, "mot": true, "motif": "delve|deep dive|tapestry|testament|pivotal|robust|meticulous|showcase|underscore|foster|landscape", "raison": "Mots anglais repérés par WP:AISIGNS." },
-    { "id": "robuste", "regle": 1, "niveau": "vigilance", "mot": true, "motif": "robustes?", "raison": "Accepté seulement au sens propre (un objet solide), jamais pour une « solution robuste »." },
-    { "id": "gerondif-final", "regle": 2, "motif": ",\\s*(soulignant|reflétant|illustrant|contribuant|témoignant|mettant en (évidence|lumière|avant)|renforçant|démontrant|traduisant|marquant|offrant ainsi|permettant ainsi)[^.!?;:]{0,120}[.!?]", "raison": "Gérondif d'analyse en fin de phrase : couper la phrase, ou dire le fait." },
-    { "id": "parallelisme-negatif", "regle": 3, "motif": "(ce n['’]est pas (seulement|juste|uniquement|qu['’]une?)|non seulement|pas seulement|plus qu['’]une? simple|bien plus qu['’]une?)[^.!?]{0,120}(mais|c['’]est)", "raison": "Parallélisme négatif « pas seulement X, mais Y » : affirmer Y directement." },
-    { "id": "attribution-vague", "regle": 4, "mot": true, "motif": "(les|des|certains|de nombreux|plusieurs) (experts?|spécialistes|scientifiques|chercheurs) (estiment|s['’]accordent|recommandent|affirment|pensent|disent)|selon (plusieurs|de nombreuses|certaines|diverses) sources|(des|de nombreuses|plusieurs|certaines|les) études (montrent|ont montré|suggèrent|prouvent|indiquent)|il est (largement|généralement) (reconnu|admis)|on (dit|sait) (souvent )?que", "raison": "Attribution vague : nommer la source (organisme, titre, date) dans la même phrase, ou retirer." },
-    { "id": "importance-symbolique", "regle": 5, "mot": true, "motif": "(riche |longue )?(héritage|symbolique|symbole (de|d['’]une?))|débats? plus larges?|(enjeu|question) de société|s['’]inscri(t|vent) dans une (démarche|dynamique|tendance)|un geste (fort|symbolique)", "raison": "Phrase sur l'importance ou le symbolisme du sujet : la supprimer." },
-    { "id": "titres-formulaires", "regle": 6, "motif": "^(défis et perspectives|enjeux et perspectives|prix et reconnaissance|perspectives d['’]avenir|conclusion|en conclusion|pour conclure|le mot de la fin)\\s*$", "titres": true, "raison": "Titre de section formulaire : donner un titre qui dit ce que la section apprend." },
-    { "id": "conclusion-formulaire", "regle": 6, "mot": true, "motif": "malgré ces (défis|limites|obstacles)|en (somme|définitive|conclusion)|pour conclure|au final|en fin de compte|l['’]avenir (s['’]annonce|nous dira)", "raison": "Conclusion formulaire : finir sur un fait ou un conseil concret." },
-    { "id": "ton-brochure", "regle": 7, "mot": true, "motif": "niché(e|es|s)? (au cœur|dans)|à couper le souffle|riche patrimoine|havre de paix|véritable joyau|cadre idyllique|paradis (pour|des)|expérience (unique|inoubliable)|un incontournable", "raison": "Ton brochure touristique : décrire précisément, sans superlatif." },
-    { "id": "meta-commentaire", "regle": 9, "mot": true, "motif": "il (est|convient|faut) (important|essentiel|crucial|utile|bon|intéressant)? ?de (noter|souligner|rappeler|préciser|mentionner)|il convient de (noter|souligner|rappeler)|force est de constater|n['’]hésitez pas à|dans cet article,? nous (allons|verrons)|comme (nous l['’]avons|on l['’]a) vu|vous l['’]aurez compris|sans plus attendre", "raison": "Méta-commentaire : supprimer et dire directement l'information." }
+    {
+      "id": "vocabulaire-ia",
+      "regle": 1,
+      "mot": true,
+      "motif": "crucia(l|le|ux|les)|méticuleu(x|se|ses|sement)|pierre angulaire|incontournables?|révolutionnaires?|sans précédent|tapisserie|véritables? (allié|trésor|atout|joyau|révolution)|un véritable|une véritable|en (constante|perpétuelle) évolution|à l['’]ère (de|du|d['’]\\p{L}+)|dans le monde (actuel|d['’]aujourd['’]hui|trépidant)|de nos jours",
+      "raison": "Vocabulaire typique des textes générés : dire le fait précis à la place."
+    },
+    {
+      "id": "vocabulaire-ia-verbes",
+      "regle": 1,
+      "mot": true,
+      "motif": "plong(eons|ez|er|e) (dans|au cœur)|plongée au cœur|témoign(e|ent|ant) (de|du|d['’]\\p{L}+)|(mettre|met|mettent|mis|mise) en (lumière|exergue|avant l['’]importance)|souligne(r|nt)? l['’]importance|joue(nt)? un rôle (clé|essentiel|crucial|central|majeur)",
+      "raison": "Tournure de remplissage : dire directement ce qui se passe."
+    },
+    {
+      "id": "vocabulaire-ia-anglais",
+      "regle": 1,
+      "mot": true,
+      "motif": "delve|deep dive|tapestry|testament|pivotal|robust|meticulous|showcase|underscore|foster|landscape",
+      "raison": "Mots anglais repérés par WP:AISIGNS."
+    },
+    {
+      "id": "robuste",
+      "regle": 1,
+      "niveau": "vigilance",
+      "mot": true,
+      "motif": "robustes?",
+      "raison": "Accepté seulement au sens propre (un objet solide), jamais pour une « solution robuste »."
+    },
+    {
+      "id": "gerondif-final",
+      "regle": 2,
+      "motif": ",\\s*(soulignant|reflétant|illustrant|contribuant|témoignant|mettant en (évidence|lumière|avant)|renforçant|démontrant|traduisant|marquant|offrant ainsi|permettant ainsi)[^.!?;:]{0,120}[.!?]",
+      "raison": "Gérondif d'analyse en fin de phrase : couper la phrase, ou dire le fait."
+    },
+    {
+      "id": "parallelisme-negatif",
+      "regle": 3,
+      "motif": "(ce n['’]est pas (seulement|juste|uniquement|qu['’]une?)|non seulement|pas seulement|plus qu['’]une? simple|bien plus qu['’]une?)[^.!?]{0,120}(mais|c['’]est)",
+      "raison": "Parallélisme négatif « pas seulement X, mais Y » : affirmer Y directement."
+    },
+    {
+      "id": "attribution-vague",
+      "regle": 4,
+      "mot": true,
+      "motif": "(les|des|certains|de nombreux|plusieurs) (experts?|spécialistes|scientifiques|chercheurs) (estiment|s['’]accordent|recommandent|affirment|pensent|disent)|selon (plusieurs|de nombreuses|certaines|diverses) sources|(des|de nombreuses|plusieurs|certaines|les) études (montrent|ont montré|suggèrent|prouvent|indiquent)|il est (largement|généralement) (reconnu|admis)|on (dit|sait) (souvent )?que",
+      "raison": "Attribution vague : nommer la source (organisme, titre, date) dans la même phrase, ou retirer."
+    },
+    {
+      "id": "importance-symbolique",
+      "regle": 5,
+      "mot": true,
+      "motif": "(riche |longue )?(héritage|symbolique|symbole (de|d['’]une?))|débats? plus larges?|(enjeu|question) de société|s['’]inscri(t|vent) dans une (démarche|dynamique|tendance)|un geste (fort|symbolique)",
+      "raison": "Phrase sur l'importance ou le symbolisme du sujet : la supprimer."
+    },
+    {
+      "id": "titres-formulaires",
+      "regle": 6,
+      "motif": "^(défis et perspectives|enjeux et perspectives|prix et reconnaissance|perspectives d['’]avenir|conclusion|en conclusion|pour conclure|le mot de la fin)\\s*$",
+      "titres": true,
+      "raison": "Titre de section formulaire : donner un titre qui dit ce que la section apprend."
+    },
+    {
+      "id": "conclusion-formulaire",
+      "regle": 6,
+      "mot": true,
+      "motif": "malgré ces (défis|limites|obstacles)|en (somme|définitive|conclusion)|pour conclure|au final|en fin de compte|l['’]avenir (s['’]annonce|nous dira)",
+      "raison": "Conclusion formulaire : finir sur un fait ou un conseil concret."
+    },
+    {
+      "id": "ton-brochure",
+      "regle": 7,
+      "mot": true,
+      "motif": "niché(e|es|s)? (au cœur|dans)|à couper le souffle|riche patrimoine|havre de paix|véritable joyau|cadre idyllique|paradis (pour|des)|expérience (unique|inoubliable)|un incontournable",
+      "raison": "Ton brochure touristique : décrire précisément, sans superlatif."
+    },
+    {
+      "id": "meta-commentaire",
+      "regle": 9,
+      "mot": true,
+      "motif": "il (est|convient|faut) (important|essentiel|crucial|utile|bon|intéressant)? ?de (noter|souligner|rappeler|préciser|mentionner)|il convient de (noter|souligner|rappeler)|force est de constater|n['’]hésitez pas à|dans cet article,? nous (allons|verrons)|comme (nous l['’]avons|on l['’]a) vu|vous l['’]aurez compris|sans plus attendre",
+      "raison": "Méta-commentaire : supprimer et dire directement l'information."
+    },
+    {
+      "id": "vocabulaire-anxiogene",
+      "regle": 11,
+      "niveau": "vigilance",
+      "mot": true,
+      "motif": "(?<!sans )dangers?|dangereu(x|se|ses)|arnaques?|étouffements?|ne désinfecte(nt)? pas|ne (font|fait) pas|(pas|non) potable|ne rend(ent)? pas (l['’]eau )?potable|métaux lourds|pesticides?|nitrates?|virus|bactéries?(?! lactiques| photosynthétiques)",
+      "raison": "Charte du 01/12 : vocabulaire anxiogène. Préférer le cadre d'usage positif (eau du robinet, potable en France), « précautions d'usage », « sans danger ? »."
+    }
   ],
   "mesures": {
     "ecartTypeMinMots": 6,
