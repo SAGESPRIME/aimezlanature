@@ -319,8 +319,9 @@
     var items = read();
     if (items.length === 0) return;
 
+    var libelle = payer.textContent;
     payer.disabled = true;
-    payer.textContent = 'Redirection…';
+    payer.textContent = 'Préparation du paiement…';
     var bloc = payer.closest('footer, aside') || document;
     var err = bloc.querySelector('[data-paiement-erreur]');
     if (err) err.hidden = true;
@@ -328,7 +329,7 @@
     fetch('/api/checkout', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ items: items }),
+      body: JSON.stringify({ items: items, integre: true }),
     })
       // Lire le corps en TEXTE puis tenter le JSON, jamais `r.json()` direct :
       // notre route répond du JSON, mais un proxy (limite de débit Traefik, page
@@ -344,6 +345,17 @@
         });
       })
       .then(function (res) {
+        if (res.ok && res.d && res.d.clientSecret) {
+          // Paiement intégré au site : la page /paiement/ affiche le formulaire
+          // Stripe avec cette session (le secret ne quitte pas l'onglet).
+          try {
+            localStorage.setItem('aln_derniere_commande_v1', JSON.stringify({ montant: res.d.montant, devise: 'EUR' }));
+            sessionStorage.setItem('aln_paiement_v1', JSON.stringify({ clientSecret: res.d.clientSecret, cleStripe: res.d.cleStripe }));
+            window.location.href = '/paiement/';
+            return;
+          } catch (e) { /* stockage du navigateur bloqué */ }
+          throw new Error('Paiement indisponible.');
+        }
         if (res.ok && res.d && res.d.url) {
           // Mémorise le montant calculé par le serveur avant de partir chez
           // Stripe : la page de confirmation en a besoin pour valoriser la
@@ -370,7 +382,7 @@
       })
       .catch(function (ex) {
         payer.disabled = false;
-        payer.textContent = 'Commander';
+        payer.textContent = libelle;
         if (err) {
           err.hidden = false;
           err.textContent = ex.message + ' Vous pouvez aussi commander par email : commande@aimezlanature.fr';

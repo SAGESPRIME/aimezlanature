@@ -49,7 +49,7 @@ export const POST: APIRoute = async ({ request }) => {
     );
   }
 
-  let body: { items?: { slug?: string; qty?: number }[] };
+  let body: { items?: { slug?: string; qty?: number }[]; integre?: boolean };
   try {
     body = await request.json();
   } catch {
@@ -117,9 +117,23 @@ export const POST: APIRoute = async ({ request }) => {
   // Adresse de retour tirée de la configuration, jamais de la requête : voir
   // src/lib/origine.ts (url.origin valait http://localhost:4321).
   const origine = origineSite();
-  form.set('success_url', `${origine}/commande-confirmee/?session_id={CHECKOUT_SESSION_ID}`);
-  form.set('cancel_url', `${origine}/panier/`);
-  form.set('billing_address_collection', 'required');
+  // Paiement INTÉGRÉ au site (/paiement/) quand la clé publique Stripe est
+  // configurée et que le panier le demande ; sinon page Stripe hébergée.
+  const clePublique = process.env.STRIPE_PUBLISHABLE_KEY ?? '';
+  const modeCle = (k: string) => (/_live_/.test(k) ? 'live' : /_test_/.test(k) ? 'test' : '?');
+  const integre =
+    body?.integre === true &&
+    /^pk_(live|test)_[A-Za-z0-9]+$/.test(clePublique) &&
+    modeCle(clePublique) === modeCle(key); // clé publique et clé secrète du même mode
+  if (integre) {
+    form.set('ui_mode', 'embedded');
+    form.set('return_url', `${origine}/commande-confirmee/?session_id={CHECKOUT_SESSION_ID}`);
+  } else {
+    form.set('success_url', `${origine}/commande-confirmee/?session_id={CHECKOUT_SESSION_ID}`);
+    form.set('cancel_url', `${origine}/panier/`);
+  }
+  // Pas d'adresse de facturation obligatoire : Stripe ne la demande que si le
+  // moyen de paiement l'exige (un bloc de champs de moins pour le client).
   // Pays de livraison = ceux que couvrent les CGV (article 4 : France
   // métropolitaine). Le tunnel acceptait aussi BE, LU et CH alors que les CGV
   // ne prévoient ni ces livraisons ni leurs frais (douane pour la Suisse) :
@@ -176,7 +190,9 @@ export const POST: APIRoute = async ({ request }) => {
     // de confirmation. Il est renvoyé par le serveur, qui vient de le calculer,
     // plutôt que recalculé côté navigateur : la valeur envoyée à Google est donc
     // exactement celle facturée, frais de port compris.
-    return json({ url: data.url, montant: Number((subtotal + shipping).toFixed(2)) });
+    const montant = Number((subtotal + shipping).toFixed(2));
+    if (integre) return json({ clientSecret: data.client_secret, cleStripe: clePublique, montant });
+    return json({ url: data.url, montant });
   } catch (e) {
     console.error('Stripe injoignable:', e);
     return json({ error: 'Le paiement est momentanément indisponible.' }, 502);

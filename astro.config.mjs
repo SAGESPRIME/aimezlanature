@@ -103,6 +103,7 @@ export default defineConfig({
         !page.includes('/revendeurs/merci') &&
         !page.includes('/avis/merci') &&
         !page.includes('/panier') &&
+        !page.includes('/paiement') &&
         !page.includes('/hors-ligne') &&
         !page.includes('/pro/'),
     }),

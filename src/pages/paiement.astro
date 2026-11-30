@@ -1,0 +1,49 @@
+---
+/**
+ * Paiement intégré au site : le formulaire Stripe (Embedded Checkout) affiché
+ * dans aimezlanature.fr, sans redirection. La session est créée par
+ * /api/checkout (prix recalculés côté serveur) ; public/js/paiement.js la
+ * monte ici. Seule page du site où Stripe.js est autorisé (CSP_PAIEMENT,
+ * src/data/securite.mjs). Après paiement, Stripe renvoie vers
+ * /commande-confirmee/ comme avant ; le webhook ne change pas.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EnTetePage from '../components/EnTetePage.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout
+  title="Paiement sécurisé | Aimez la Nature"
+  description="Paiement sécurisé de votre commande de Perles de Céramique EM® par carte, Apple Pay ou Google Pay."
+  noindex
+>
+  <EnTetePage>
+    <Fragment slot="titre">Paiement sécurisé</Fragment>
+    <p>Livraison et paiement sur cette page, en une seule étape.</p>
+  </EnTetePage>
+
+  <section class="px-4 sm:px-6 pb-20">
+    <div class="max-w-5xl mx-auto">
+      <p class="mb-6 text-sm">
+        <a href="/panier/" class="lien-souligne text-foret font-semibold">← Modifier mon panier</a>
+      </p>
+
+      <div id="paiement-attente" class="rounded-xl border border-pierre bg-white p-8 text-center text-gris" aria-live="polite">
+        Chargement du formulaire de paiement sécurisé…
+      </div>
+      <div id="paiement-erreur" hidden role="alert" class="rounded-xl border border-pierre bg-white p-8 text-center">
+        <p class="text-encre font-semibold mb-2">Le formulaire de paiement n'a pas pu s'afficher.</p>
+        <p class="text-gris text-sm mb-5">Votre panier est conservé. Réessayez depuis le panier, ou écrivez-nous à commande@aimezlanature.fr.</p>
+        <a href="/panier/" class="bouton bouton-plein">Retour au panier</a>
+      </div>
+      <div id="paiement-stripe" class="rounded-xl bg-white min-h-[400px]"></div>
+
+      <p class="mt-6 flex items-center justify-center gap-2 text-sm text-olive">
+        <Icon name="shield" class="w-4 h-4" />
+        Paiement chiffré par Stripe : vos coordonnées bancaires ne transitent jamais par notre site.
+      </p>
+    </div>
+  </section>
+
+  <script src="/js/paiement.js" defer></script>
+</BaseLayout>
