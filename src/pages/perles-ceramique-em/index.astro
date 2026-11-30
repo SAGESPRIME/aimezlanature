@@ -8,16 +8,24 @@ import CarteProduit from '../../components/CarteProduit.astro';
 import { PERLES_PAR_LITRE } from '../../data/dosages';
 import EnTetePage from '../../components/EnTetePage.astro';
 import { lienArticle } from '../../data/blogPosts';
+import { fmtPrice } from '../../lib/pricing';
 
 const LIEN_AVIS = lienArticle('perles-de-ceramique-avis-dangers', '/blog/les-bienfaits-des-perles-de-ceramique/');
 
-const metaTitle = 'Perles de Céramique EM® : Purifier l\'Eau | Aimez la Nature';
+const metaTitle = 'Perles de céramique EM pour l\'eau du robinet | Aimez la Nature';
 const metaDescription =
   `Perles de céramique EM® japonaises : moins de chlore et de tartre, meilleur goût de l'eau. Dès ${prixDEntree()}, livraison offerte selon le pack.`;
 
 // Questions issues des « Autres questions posées » de Google (recherche DataForSEO)
 // Questions gérées dans Sanity (Studio → Questions fréquentes → page « collection »).
 const faqItems = faqPour('collection');
+
+// Prix par perle le plus bas (packs de perles seuls), affiché dans « L'essentiel ».
+const prixParPerle = Math.min(
+  ...products
+    .filter((p) => p.quantity && !p.includesBottle)
+    .map((p) => p.priceCurrent / (p.quantity as number))
+);
 
 // Best-seller affiché en premier (tri stable : le reste garde son ordre).
 const displayProducts = [...products].sort((a, b) => Number(b.bestseller ?? false) - Number(a.bestseller ?? false));
@@ -50,6 +58,29 @@ const usageGuide = [
         Livraison offerte avec {SITE.livraisonOfferteAvec}. Garantie 30 jours.
       </p>
   </EnTetePage>
+
+  <!-- L'ESSENTIEL — réponses courtes, autonomes et sourcées (citées telles quelles
+       par les moteurs de réponse : Google, ChatGPT, Perplexity…). -->
+  <section class="pt-14 px-4 sm:px-6" aria-labelledby="essentiel-titre">
+    <div class="max-w-4xl mx-auto rounded-xl border border-pierre bg-white p-6 sm:p-8">
+      <h2 id="essentiel-titre" class="font-display text-3xl text-foret mb-6">L'essentiel sur les perles de céramique EM pour l'eau</h2>
+      <dl class="grid sm:grid-cols-2 gap-x-8 gap-y-5 text-sm leading-relaxed">
+        <div><dt class="font-semibold text-encre">Ce que c'est</dt><dd class="text-gris">De petites perles grises d'argile cuite, fabriquées au Japon avec les micro-organismes EM mis au point en 1982 par le Pr Teruo Higa.</dd></div>
+        <div><dt class="font-semibold text-encre">Ce qu'elles font</dt><dd class="text-gris">Selon le fabricant, elles atténuent le goût et l'odeur de chlore de l'eau du robinet et limitent les dépôts de calcaire dans les petits appareils.</dd></div>
+        <div><dt class="font-semibold text-encre">Ce qu'elles ne font pas</dt><dd class="text-gris">Elles ne rendent pas potable une eau qui ne l'est pas et ne remplacent pas un filtre certifié contre les bactéries, les nitrates ou les métaux lourds.</dd></div>
+        <div><dt class="font-semibold text-encre">Dosage</dt><dd class="text-gris">{PERLES_PAR_LITRE} perles par litre d'eau dans une carafe ou une gourde, 30 minutes à 1 heure avant de boire.</dd></div>
+        <div><dt class="font-semibold text-encre">Autres usages</dt><dd class="text-gris">Bouilloire et cafetière (environ 25 perles), lave-vaisselle (40), lave-linge (50 dans un filet), vase de fleurs (10 à 15), selon le guide du fabricant.</dd></div>
+        <div><dt class="font-semibold text-encre">Entretien et durée de vie</dt><dd class="text-gris">Les faire bouillir 10 à 15 minutes dans de l'eau claire tous les 3 à 6 mois. Plus de 10 ans d'usage selon le fabricant.</dd></div>
+        <div><dt class="font-semibold text-encre">Prix</dt><dd class="text-gris">Dès {fmtPrice(prixParPerle)} € la perle, sans cartouche ni abonnement : {prixDEntree()} le premier pack.</dd></div>
+        <div><dt class="font-semibold text-encre">Où les acheter</dt><dd class="text-gris">Sur ce site ou chez un revendeur agréé EM. Vérifiez l'origine japonaise : des billes de céramique sans EM se vendent sous des noms proches.</dd></div>
+      </dl>
+      <p class="mt-6 text-sm">
+        <a href="/comment-ca-marche/" class="lien-souligne text-foret font-semibold">Le mode d'emploi pas à pas</a>
+        <span class="text-gris"> · </span>
+        <a href={LIEN_AVIS} class="lien-souligne text-foret font-semibold">Ce qui est prouvé, ce qui ne l'est pas</a>
+      </p>
+    </div>
+  </section>
 
   <!-- GRILLE PRODUITS — même carte que l'accueil (CarteProduit). -->
   <section class="py-16 lg:py-20 px-4 sm:px-6" aria-labelledby="packs-titre">
