@@ -238,3 +238,18 @@ export function buildItemListSchema(products: Product[]) {
     })),
   };
 }
+
+/** VideoObject (vidéo YouTube intégrée en façade). */
+export function buildVideoSchema(v: { id: string; titre: string; description: string; datePublication: string; miniatureUrl: string }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: v.titre,
+    description: v.description,
+    thumbnailUrl: [new URL(v.miniatureUrl, SITE.url).href],
+    uploadDate: v.datePublication,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`,
+    contentUrl: `https://www.youtube.com/shorts/${v.id}`,
+    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  };
+}

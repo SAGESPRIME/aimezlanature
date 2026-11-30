@@ -6,7 +6,10 @@ import CtaPacks from '../components/CtaPacks.astro';
 import AnswerBox from '../components/AnswerBox.astro';
 import RelatedArticles from '../components/RelatedArticles.astro';
 import PageDate from '../components/PageDate.astro';
-import { buildFaqSchema } from '../lib/seo';
+import { buildFaqSchema, buildVideoSchema } from '../lib/seo';
+import { getImage } from 'astro:assets';
+import VideoYoutube from '../components/VideoYoutube.astro';
+import { VIDEO_CARAFE } from '../data/videos';
 import { PERLES_PAR_LITRE, dosages as tousLesDosages } from '../data/dosages';
 import EnTetePage from '../components/EnTetePage.astro';
 import { lienArticle } from '../data/blogPosts';
@@ -60,7 +63,8 @@ const howToSchema = {
   })),
 };
 
-const jsonLd = [howToSchema, buildFaqSchema(faqItems)];
+const miniature = await getImage({ src: VIDEO_CARAFE.miniature, width: 720, format: 'jpg' });
+const jsonLd = [howToSchema, buildFaqSchema(faqItems), buildVideoSchema({ ...VIDEO_CARAFE, miniatureUrl: miniature.src })];
 ---
 
 <BaseLayout title={metaTitle} description={metaDescription} jsonLd={jsonLd}>
@@ -99,6 +103,10 @@ const jsonLd = [howToSchema, buildFaqSchema(faqItems)];
           </li>
         ))}
       </ol>
+      <div class="mt-12">
+        <h3 class="font-semibold text-lg text-encre mb-4 text-center">En vidéo : les perles dans une carafe d'eau</h3>
+        <VideoYoutube video={VIDEO_CARAFE} />
+      </div>
     </div>
   </section>
 
@@ -178,4 +186,5 @@ const jsonLd = [howToSchema, buildFaqSchema(faqItems)];
   <Faq items={faqItems} title="Vos questions sur l'utilisation" />
   <RelatedArticles currentHref={PATH} />
   <CtaPacks />
+  <script src="/js/video.js" defer></script>
 </BaseLayout>

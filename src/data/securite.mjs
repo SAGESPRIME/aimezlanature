@@ -102,3 +102,15 @@ export const ENTETES_SECURITE = {
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
   'Cross-Origin-Opener-Policy': 'same-origin',
 };
+
+/**
+ * CSP des pages qui portent une vidéo YouTube en façade (VideoYoutube.astro) :
+ * seul le lecteur en mode sans cookie peut s'afficher, au clic du visiteur.
+ */
+export const CSP_VIDEO = serialiser({
+  ...directives,
+  'frame-src': [...directives['frame-src'], 'https://www.youtube-nocookie.com'],
+});
+
+/** Pages qui affichent une vidéo YouTube (CSP_VIDEO). */
+export const PAGES_VIDEO = ['/comment-ca-marche/', '/perles-ceramique-em/pack-100-perles/'];

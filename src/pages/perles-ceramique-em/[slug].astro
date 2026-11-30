@@ -11,7 +11,9 @@ import ProductReviews from '../../components/ProductReviews.astro';
 import AvisForm from '../../components/AvisForm.astro';
 import TrustStrip from '../../components/TrustStrip.astro';
 import { products, type Product } from '../../data/products';
-import { buildFaqSchema, buildProductSchema } from '../../lib/seo';
+import { buildFaqSchema, buildProductSchema, buildVideoSchema } from '../../lib/seo';
+import VideoYoutube from '../../components/VideoYoutube.astro';
+import { VIDEO_CARAFE } from '../../data/videos';
 import { getProductPhoto } from '../../lib/productImages';
 
 export function getStaticPaths() {
@@ -45,7 +47,15 @@ const partage = urlCms
     : undefined;
 const others = products.filter((o) => o.slug !== p.slug && o.inStock).slice(0, 3);
 const paragraphs = p.description.split('\n\n');
-const jsonLd = [buildProductSchema(p, socialImage?.src), buildFaqSchema(p.qa)];
+// Vidéo de démonstration (carafe) sur la fiche du Pack 100 (page listée dans
+// PAGES_VIDEO, src/data/securite.mjs, pour la CSP du lecteur).
+const avecVideo = p.slug === 'pack-100-perles';
+const miniatureVideo = avecVideo ? await getImage({ src: VIDEO_CARAFE.miniature, width: 720, format: 'jpg' }) : undefined;
+const jsonLd = [
+  buildProductSchema(p, socialImage?.src),
+  buildFaqSchema(p.qa),
+  ...(miniatureVideo ? [buildVideoSchema({ ...VIDEO_CARAFE, miniatureUrl: miniatureVideo.src })] : []),
+];
 
 const notifyMail = `mailto:commande@aimezlanature.fr?subject=${encodeURIComponent(`Retour en stock — ${p.name}`)}`;
 const fmt = (n: number) => n.toFixed(2).replace('.', ',');
@@ -168,8 +178,14 @@ const fmt = (n: number) => n.toFixed(2).replace('.', ',');
           <a href="/comment-ca-marche/" class="text-foret font-semibold hover:underline">Comment ça marche ?</a>
         </span>
       </p>
+      {avecVideo && (
+        <div class="mt-10">
+          <VideoYoutube video={VIDEO_CARAFE} />
+        </div>
+      )}
     </div>
   </section>
+  {avecVideo && <script src="/js/video.js" defer></script>}
 
   <ProductReviews slug={p.slug} rating={p.rating} reviewCount={p.reviewCount} />
 
