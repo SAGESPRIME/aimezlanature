@@ -39,7 +39,8 @@ import { readFileSync } from 'node:fs';
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { ENTETES_SECURITE } from './src/data/securite.mjs';
 import { chargerRegles, creerResolveur } from './src/data/redirections.mjs';
-import { ipClient } from './src/data/ip-client.mjs';
+import { ipClient, cleDeLimite, adressePrivee } from './src/data/ip-client.mjs';
+import { creerLimiteurGlobal } from './src/data/debit-global.mjs';
 
 const ICI = fileURLToPath(new URL('.', import.meta.url));
 const CLIENT = join(ICI, 'dist', 'client');
@@ -185,6 +186,23 @@ app.use((req, _res, next) => {
     console.warn(`⚠️ Requête reçue sans passer par le proxy (pair ${pair}) : ${SOURCE_IP} ignoré.`);
   }
   next();
+});
+
+// ── Limite de débit globale (robots trop gourmands) ─────────────────────
+// Par IP : réserve de 200 requêtes, +20 par seconde (src/data/debit-global.mjs).
+// Au-delà : 429 avec Retry-After. Exemptés : webhooks signés (Stripe, Sanity),
+// santé et tâches internes, et les adresses privées (contrôles de Coolify).
+const consommer = creerLimiteurGlobal({ capacite: 200, parSeconde: 20 });
+const EXEMPTES = new Set(['/api/stripe-webhook', '/api/reconstruction', '/api/sante', '/api/taches']);
+app.use((req, res, next) => {
+  if (EXEMPTES.has(req.path)) return next();
+  const ip = /** @type {string | undefined} */ (req.headers[ENTETE_IP_CLIENT]);
+  if (!ip || adressePrivee(ip)) return next();
+  const { autorise, attendreS } = consommer(cleDeLimite(ip));
+  if (autorise) return next();
+  res.setHeader('Retry-After', String(attendreS));
+  res.setHeader('Cache-Control', 'no-store');
+  res.status(429).type('text/plain; charset=utf-8').send('Trop de requêtes : réessayez dans quelques secondes.');
 });
 
 // ── Corps de requête bornés ──────────────────────────────────────────────

@@ -53,3 +53,4 @@ commentaire à l'endroit du code concerné.
 résiduelles dans l'outillage de build de la CLI Sanity (`js-yaml` via `@vercel/frameworks`), sans
 exposition à l'exécution (le Studio publié est statique).
 - Export Excel des tableaux du Studio : cellules texte commençant par = + - @ préfixées d'une apostrophe (injection de formule, revue du 2026-11-30) — `studio/tableaux/csv.ts`, `tests/csv.test.mjs`.
+- Limite de débit globale par IP sur tout le site (réserve 200 requêtes, +20/s ; 429 + Retry-After), dans `server.mjs` (`src/data/debit-global.mjs`, `tests/debit-global.test.mjs`) — 2026-11-30. Exemptés : webhooks signés, santé, tâches internes, adresses privées.
