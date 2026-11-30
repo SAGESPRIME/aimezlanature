@@ -1,0 +1,36 @@
+---
+/**
+ * Vidéo YouTube en « façade » : une miniature hébergée sur le site et un bouton
+ * de lecture. Le lecteur YouTube (mode sans cookie, youtube-nocookie.com) n'est
+ * chargé qu'au clic, par public/js/video.js : rien de YouTube avant, ni script,
+ * ni cookie, ni image. Sans JavaScript, le lien ouvre la vidéo sur YouTube.
+ * Les pages qui l'utilisent ont une CSP qui autorise ce seul cadre
+ * (CSP_VIDEO, src/data/securite.mjs). Balisage VideoObject : buildVideoSchema().
+ */
+import { Image } from 'astro:assets';
+import type { Video } from '../data/videos';
+
+interface Props { video: Video; class?: string }
+const { video, class: classe = '' } = Astro.props;
+const lien = `https://www.youtube.com/shorts/${video.id}`;
+---
+
+<figure class={`video-facade mx-auto w-full max-w-[22rem] ${classe}`}>
+  <a
+    href={lien}
+    target="_blank"
+    rel="noopener noreferrer"
+    data-video-youtube={video.id}
+    data-video-titre={video.titre}
+    class="group relative block aspect-[9/16] overflow-hidden rounded-xl bg-nuit"
+    aria-label={`Lire la vidéo : ${video.titre}`}
+  >
+    <Image src={video.miniature} alt="" widths={[360, 540]} sizes="22rem" class="h-full w-full object-cover opacity-90 transition-opacity group-hover:opacity-100" />
+    <span class="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+      <span class="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 shadow-lg transition-transform group-hover:scale-105">
+        <svg viewBox="0 0 24 24" class="ml-1 h-7 w-7 text-foret" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+      </span>
+    </span>
+  </a>
+  <figcaption class="mt-3 text-center text-sm text-gris">{video.titre}</figcaption>
+</figure>

@@ -37,7 +37,7 @@ import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { readFileSync, readdirSync } from 'node:fs';
 import { createHash, timingSafeEqual } from 'node:crypto';
-import { ENTETES_SECURITE, CSP_PAIEMENT } from './src/data/securite.mjs';
+import { ENTETES_SECURITE, CSP_PAIEMENT, CSP_VIDEO, PAGES_VIDEO } from './src/data/securite.mjs';
 import { chargerRegles, creerResolveur } from './src/data/redirections.mjs';
 import { ipClient, cleDeLimite, adressePrivee } from './src/data/ip-client.mjs';
 import { creerLimiteurGlobal } from './src/data/debit-global.mjs';
@@ -157,6 +157,8 @@ app.use((_req, res, next) => {
   for (const [nom, valeur] of Object.entries(ENTETES_SECURITE)) res.setHeader(nom, valeur);
   // Seule exception : la page de paiement intégré charge Stripe.js.
   if (_req.path === '/paiement/' || _req.path === '/paiement') res.setHeader('Content-Security-Policy', CSP_PAIEMENT);
+  // Pages avec une vidéo YouTube (lecteur sans cookie chargé au clic).
+  if (PAGES_VIDEO.includes(_req.path)) res.setHeader('Content-Security-Policy', CSP_VIDEO);
   // La préproduction ne doit jamais être indexée : sinon Google y verrait un
   // double du site. Le canonical vers aimezlanature.fr ne suffit pas à lui
   // seul — c'était le garde-fou fragile de l'ancienne recette Vercel.
