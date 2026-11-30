@@ -25,8 +25,8 @@ export const GET: APIRoute = () => {
     `# ${SITE.name} — Perles de Céramique EM®`,
     '',
     `> ${SITE.name} vend des Perles de Céramique EM® authentiques, fabriquées au Japon, pour améliorer ` +
-      `l'eau du robinet déjà potable : goût et odeur de chlore ressentis, dépôts de tartre. Elles ne ` +
-      `remplacent pas un filtre certifié pour une eau non potable, ni contre les bactéries ou les métaux lourds.`,
+      `l'eau du robinet (contrôlée et potable en France) : goût et odeur de chlore ressentis, dépôts de tartre, ` +
+      `sans cartouche ni plastique.`,
     '',
     '## Pages principales',
     `- [Accueil](${SITE.url}/)`,

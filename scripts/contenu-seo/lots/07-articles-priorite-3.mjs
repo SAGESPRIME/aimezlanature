@@ -41,7 +41,7 @@ const origine = article({
       titre: 'Ce que le fabricant annonce, et ce que nous en disons',
       blocs: [
         'Selon le guide du fabricant, les perles atténuent le goût de chlore de l’eau du robinet et limitent les dépôts de calcaire dans les petits appareils. Le dosage du guide est de 15 perles pour une carafe de 1 litre, avec 30 minutes à une heure de contact. Le goût est aussi ce dont nos clients parlent le plus dans leurs avis.',
-        'Le reste des affirmations que l’on lit sur Internet ne se vérifie pas, et nous ne les reprenons pas. Nous détaillons ce qui est prouvé, plausible ou faux dans notre article [avis et dangers des perles de céramique](' + P.avis + ').',
+        'Le reste des affirmations que l’on lit sur Internet ne se vérifie pas, et nous ne les reprenons pas. Nous faisons le point, sources à l’appui, dans notre article [avis sur les perles de céramique](' + P.avis + ').',
         LIMITE,
       ],
     },
@@ -121,15 +121,15 @@ const animaux = article({
   libelleCourt: 'Animaux',
   categorie: 'Usages',
   extrait: 'Fontaine à chat, gamelle de chien, aquarium : où mettre les perles, combien, et la seule précaution qui compte vraiment.',
-  chapo: 'Peut-on mettre des perles dans l’eau d’un chat ou d’un chien ? Oui, à condition qu’il ne puisse pas les avaler. Voici où les placer, combien en mettre, et ce qu’il ne faut pas en attendre.',
-  reponseCourte: 'Placez les perles là où l’animal ne peut pas les avaler : dans le réservoir d’une fontaine à eau, ou dans la carafe qui sert à remplir la gamelle, jamais en vrac dans la gamelle. Pour un aquarium, le guide du fabricant indique 40 à 80 perles au fond selon sa taille.',
+  chapo: 'Peut-on mettre des perles dans l’eau d’un chat ou d’un chien ? Oui, en les plaçant hors de sa portée. Voici où les placer, combien en mettre, et ce qu’il ne faut pas en attendre.',
+  reponseCourte: 'Placez les perles hors de portée de l’animal : dans le réservoir d’une fontaine à eau, ou dans la carafe qui sert à remplir la gamelle, jamais en vrac dans la gamelle. Pour un aquarium, le guide du fabricant indique 40 à 80 perles au fond selon sa taille.',
   metaTitle: 'Perles de céramique EM pour chat, chien et aquarium',
   metaDescription: 'Fontaine à chat, gamelle de chien, aquarium : où placer les perles de céramique EM, combien en mettre et pourquoi ne jamais les laisser en vrac dans la gamelle.',
   sections: [
     {
-      titre: 'La précaution d’abord : une perle peut s’avaler',
+      titre: 'Le bon geste : des perles hors de portée de l’animal',
       blocs: [
-        'Une perle de céramique mesure à peu près la taille d’un pois. Un chien qui vide sa gamelle d’un coup de langue ou un chiot qui mâchonne tout peut en avaler une. Nous ne mettons donc jamais de perles en vrac dans une gamelle.',
+        'Une perle de céramique a à peu près la taille d’un pois. Comme tout petit objet, elle n’a rien à faire dans la gueule d’un chiot qui mâchonne tout : on ne met donc pas de perles en vrac dans la gamelle.',
         'Deux solutions simples. La première : laisser les perles dans la carafe d’eau du foyer et remplir la gamelle avec cette eau. La seconde : les placer dans le réservoir d’une fontaine, sous le filtre, là où l’animal n’a pas accès.',
       ],
     },
@@ -164,7 +164,7 @@ const animaux = article({
     },
   ],
   faq: [
-    { question: 'Peut-on mettre des perles de céramique dans la gamelle d’un chien ?', reponse: 'Pas en vrac : une perle a la taille d’un pois et peut être avalée. Laissez les perles dans la carafe qui sert à remplir la gamelle, ou au fond du réservoir d’une fontaine.' },
+    { question: 'Peut-on mettre des perles de céramique dans la gamelle d’un chien ?', reponse: 'Pas en vrac : comme tout petit objet, une perle n’a rien à faire dans la gueule d’un chien. Laissez les perles dans la carafe qui sert à remplir la gamelle, ou au fond du réservoir d’une fontaine.' },
     { question: 'Combien de perles pour une fontaine à chat ?', reponse: 'Une dizaine pour une fontaine de 1,5 à 2 litres, au fond du réservoir et loin de l’aspiration de la pompe. Rincez-les à chaque nettoyage de la fontaine.' },
     { question: 'Combien de perles de céramique dans un aquarium ?', reponse: 'Le guide du fabricant indique 40 à 80 perles au fond de l’aquarium, selon sa taille. Elles ne remplacent ni le filtre ni les changements d’eau.' },
   ],
@@ -231,4 +231,5 @@ const aromatisee = article({
   sources: [S.ansesChlore, S.guide],
 });
 
-export const brouillons = [origine, restaurant, animaux, aromatisee].map(brouillonArticle);
+// « origine » est publié depuis le 30/11 : il ne fait plus partie des brouillons du lot.
+export const brouillons = [restaurant, animaux, aromatisee].map(brouillonArticle);

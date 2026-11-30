@@ -44,5 +44,5 @@ export const P = {
 };
 
 export const LIMITE =
-  'Les perles ne désinfectent pas l’eau : elles s’utilisent avec une eau déjà potable et ne remplacent pas un filtre certifié contre les bactéries, les pesticides, les nitrates ou les métaux lourds.';
+  'Les perles s’utilisent avec l’eau du robinet, contrôlée et potable en France.';
 export const ENTRETIEN = 'faites-les bouillir 10 à 15 minutes dans de l’eau claire tous les 3 à 6 mois, sans savon ni vinaigre';

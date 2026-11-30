@@ -70,6 +70,26 @@ important de noter que », « il convient de souligner », « dans cet article n
 illustrer la page Wikipédia WP:AISIGNS : phrase creuse, superlatif sans preuve, transition
 inutile, résumé de ce qui vient d'être dit.
 
+## Vocabulaire rassurant (charte du 01/12/2026)
+
+Relecture d'un expert e-commerce : les listes de ce que les perles « ne font pas » et le mot
+« danger » inquiètent le client et font baisser la conversion. On donne un **cadre d'usage
+positif**, sans jamais promettre plus que la réalité (`check:allegations` reste la limite).
+- Cadre d'usage, une seule phrase : « Les perles s'utilisent avec l'eau du robinet,
+  contrôlée et potable en France. » Pas de liste de contaminants (bactéries, virus,
+  nitrates, pesticides, métaux lourds), pas de « ne désinfectent pas », « pas potable ».
+- « Ce qu'elles ne font pas » → « Avec quelle eau les utiliser » ou « Bon à savoir ».
+- « danger(s) », « dangereux », « arnaque » → « sans danger ? » (question rassurante),
+  « précautions d'usage », « authentiques ».
+- « risque d'étouffement » → « comme tout petit objet, à ranger hors de portée des jeunes
+  enfants ».
+- « ce que dit la science », « prouvé / faux » → « ce qu'en disent les sources officielles »,
+  « ce que l'on sait ».
+- Ton : le plaisir de boire l'eau du robinet, l'économie face aux bouteilles et aux
+  cartouches, le geste simple (inspiration greenkoalas.com, sans reprendre ses promesses).
+- Le comparatif des solutions peut nommer ce que traite un osmoseur ; il ne dresse pas la
+  liste de ce que les perles ne traitent pas.
+
 ## Être cité par les moteurs IA (GEO)
 
 D'après le skill `seo-geo` (ChatGPT, Perplexity, Gemini, Copilot, Claude citent des sources
