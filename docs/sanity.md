@@ -227,3 +227,13 @@ WP:AISIGNS) : `npm run check:style` refuse un brouillon d'article ou de FAQ qui 
 vocabulaire « IA », un gérondif d'analyse en fin de phrase, un « pas seulement… mais », une
 attribution vague, un titre ou une conclusion formulaire, un ton brochure ou un
 méta-commentaire (`contenu/style.json`). Les articles déjà publiés ne sont que signalés.
+
+## Être cité par les moteurs IA (GEO)
+
+- Skill tiers `seo-geo` (resciencelab/opc-skills, `.agents/skills/seo-geo`) + section GEO du
+  skill maison `ecriture-blog` ; `npm run check:style` signale un article sans réponse courte,
+  avec moins de 2 sources ou non mis à jour depuis plus de 12 mois.
+- IndexNow : à chaque démarrage de la prod (donc après chaque publication), `server.mjs`
+  signale les URL du sitemap à Bing & co (`src/data/indexnow.mjs`, clé publique
+  `public/48ca7b86a75cb6f33aa1e35a115487fb.txt`). Journal : « [indexnow] N URL signalées ».
+- Images de partage des fiches produit en 1200×630 (CDN Sanity, fond blanc).

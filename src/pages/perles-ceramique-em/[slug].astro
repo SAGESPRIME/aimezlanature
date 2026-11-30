@@ -33,6 +33,16 @@ const photo = getProductPhoto(p.slug);
 const socialImage = photo
   ? await getImage({ ...photo, width: 1080, height: 1080, format: 'jpg' })
   : undefined;
+// Image de partage (og:image) au format 1200×630 attendu par les réseaux sociaux
+// et les assistants IA : photo entière centrée sur fond blanc, jamais rognée.
+// Fabriquée par le CDN d'images de Sanity (fit=fill + fond blanc) ; sans photo
+// Sanity (contenu de développement), on garde l'image carrée.
+const urlCms = (p.image as { url?: string } | undefined)?.url;
+const partage = urlCms
+  ? { src: `${urlCms}?w=1200&h=630&fit=fill&bg=ffffff&fm=jpg&q=85`, largeur: 1200, hauteur: 630 }
+  : socialImage
+    ? { src: socialImage.src, largeur: 1080, hauteur: 1080 }
+    : undefined;
 const others = products.filter((o) => o.slug !== p.slug && o.inStock).slice(0, 3);
 const paragraphs = p.description.split('\n\n');
 const jsonLd = [buildProductSchema(p, socialImage?.src), buildFaqSchema(p.qa)];
@@ -45,10 +55,10 @@ const fmt = (n: number) => n.toFixed(2).replace('.', ',');
   title={p.metaTitle}
   description={p.metaDescription}
   jsonLd={jsonLd}
-  ogImage={socialImage?.src}
+  ogImage={partage?.src}
   ogImageAlt={p.image.alt}
-  ogImageLargeur={socialImage ? 1080 : undefined}
-  ogImageHauteur={socialImage ? 1080 : undefined}
+  ogImageLargeur={partage?.largeur}
+  ogImageHauteur={partage?.hauteur}
   modifieLe={p.updatedAt}
 >
   <!-- FICHE PRODUIT -->

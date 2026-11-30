@@ -70,6 +70,24 @@ important de noter que », « il convient de souligner », « dans cet article n
 illustrer la page Wikipédia WP:AISIGNS : phrase creuse, superlatif sans preuve, transition
 inutile, résumé de ce qui vient d'être dit.
 
+## Être cité par les moteurs IA (GEO)
+
+D'après le skill `seo-geo` (ChatGPT, Perplexity, Gemini, Copilot, Claude citent des sources
+au lieu de classer des pages), sans reprendre ses pourcentages, non vérifiés :
+- **Réponse directe en tête** : le champ `reponseCourte` répond à la question du titre en 2 ou 3
+  phrases autonomes, compréhensibles sans le reste de l'article.
+- **Un chiffre précis et sourcé par section** quand le sujet s'y prête (dosage, durée, prix,
+  volume), avec la source dans la phrase et dans `sources` (2 sources minimum par article).
+- **Citations exactes** d'un organisme nommé (Anses, ARS, EFSA, Santé.fr), entre guillemets,
+  avec la date de la page. Jamais de citation reconstituée de mémoire.
+- **Un tableau pour toute comparaison** (prix, coût sur 3 ans, ce que retient chaque solution).
+- **FAQ de 3 questions** formulées comme on les tape dans un assistant, chaque réponse
+  autonome et précise.
+- **Fraîcheur** : relire et redater (`dateMiseAJour`) chaque article au moins une fois par an,
+  idéalement tous les 6 mois ; `check:style` le signale au-delà de 12 mois.
+- **Pas de bourrage de mots-clés** : le mot-clé principal dans le titre, le chapô et un
+  intertitre suffit.
+
 ## Procédure (à suivre pour chaque article)
 1. Écrire le brouillon dans un lot `scripts/contenu-seo/lots/NN-….mjs` (outils `redaction.mjs`,
    `sources.mjs`), en appliquant les règles dès le premier jet.

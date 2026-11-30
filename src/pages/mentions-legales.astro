@@ -52,7 +52,7 @@ const metaDescription =
         <p data-a-completer={HEBERGEUR.aCompleter ? 'hebergeur' : undefined}>
           Le site est hébergé par {HEBERGEUR.nom}, {HEBERGEUR.adresse}
           {HEBERGEUR.telephone && <> — {HEBERGEUR.telephone}</>}
-          {HEBERGEUR.site && <> — <a href={HEBERGEUR.site} class="text-foret font-semibold hover:underline" rel="nofollow">{HEBERGEUR.site.replace(/^https?:\/\//, '')}</a></>}.
+          {HEBERGEUR.site && <> — <a href={HEBERGEUR.site} class="text-foret font-semibold hover:underline" rel="nofollow noopener noreferrer">{HEBERGEUR.site.replace(/^https?:\/\//, '')}</a></>}.
         </p>
       </div>
 
