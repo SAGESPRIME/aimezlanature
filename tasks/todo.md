@@ -13,7 +13,8 @@
 - `ENVOIS_AUTOMATIQUES=1` déplacé de la recette vers la prod ; webhook Sanity
   « Reconstruire le site (prod) » → /api/reconstruction (secret posé dans site-prod).
 - Commande réelle ALN-RMWR4FHX (24,80 €, cs_live) : fiche commande + fiche client créées,
-  confirmation envoyée ; à rembourser dans Stripe et passer « Annulée ».
+  confirmation client et notification marchand reçues, remboursée dans Stripe → **parcours
+  réel validé**. (Fiche à passer « Annulée » dans le Studio.)
 
 ## Reste à faire
 - [ ] J+1 : Search Console + Bing Webmaster → `https://aimezlanature.fr/sitemap-index.xml`.
