@@ -61,9 +61,26 @@ const directives = {
   'upgrade-insecure-requests': [],
 };
 
-export const CSP = Object.entries(directives)
-  .map(([nom, valeurs]) => [nom, ...valeurs].join(' '))
-  .join('; ');
+const serialiser = (/** @type {Record<string, string[]>} */ d) =>
+  Object.entries(d)
+    .map(([nom, valeurs]) => [nom, ...valeurs].join(' '))
+    .join('; ');
+
+export const CSP = serialiser(directives);
+
+/**
+ * CSP de la SEULE page /paiement/ : formulaire Stripe intégré au site
+ * (Embedded Checkout). Stripe.js et ses cadres sont autorisés ici et nulle part
+ * ailleurs — le reste du site garde la CSP stricte ci-dessus.
+ * Domaines : documentation Stripe « Content Security Policy » (Checkout intégré).
+ */
+export const CSP_PAIEMENT = serialiser({
+  ...directives,
+  'script-src': [...directives['script-src'], 'https://js.stripe.com'],
+  'frame-src': [...directives['frame-src'], 'https://js.stripe.com', 'https://hooks.stripe.com', 'https://checkout.stripe.com'],
+  'connect-src': [...directives['connect-src'], 'https://api.stripe.com', 'https://checkout.stripe.com', 'https://m.stripe.network', 'https://q.stripe.com'],
+  'img-src': [...directives['img-src'], 'https://*.stripe.com'],
+});
 
 /**
  * En-têtes posés sur chaque réponse.

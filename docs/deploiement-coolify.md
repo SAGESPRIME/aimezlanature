@@ -47,6 +47,7 @@ Le contenu (produits, prix, avis, articles, FAQ) vit dans Sanity : voir [`docs/s
 | `STRIPE_WEBHOOK_SECRET` | `whsec_…` du webhook **live** pointant vers `https://aimezlanature.fr/api/stripe-webhook` |
 | `EMAILIT_API_KEY`, `EMAILIT_FROM` | identiques à Vercel |
 | `CLIENT_IP_HEADER` | `x-real-ip` (Traefik). `cf-connecting-ip` si Cloudflare est placé devant |
+| `STRIPE_PUBLISHABLE_KEY` | clé **publique** `pk_live_…` (prod) / `pk_test_…` (recette) : active le paiement intégré au site (`/paiement/`). Absente → page Stripe hébergée comme avant |
 
 Le serveur **refuse de démarrer** (Coolify garde alors l'ancienne version en ligne) si :
 - les mentions légales contiennent encore « À COMPLÉTER » (hébergeur, `src/data/hebergeur.ts`) ;
