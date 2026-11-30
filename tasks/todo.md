@@ -24,7 +24,8 @@
       / EMAILIT_API_KEY de site-prod et retirer leurs copies « Preview Deployments ».
 - [ ] WordPress 49.12.107.224 : garder 30 jours, sauvegarder, puis éteindre (sauf `cp`/`ebook`).
 - [ ] J+30 : webhook Stripe en refus des sessions sans `metadata.source`.
-- [ ] Articles priorité 3 ; emailing (213 clients « autorisés », export depuis le Studio).
+- [ ] Articles priorité 3 (avec le skill `ecriture-blog`, `npm run check:style`) ; 7 articles publiés ont
+      trop de listes à puces (signalement règle 8) ; emailing (213 clients « autorisés », export depuis le Studio).
 
 ---
 

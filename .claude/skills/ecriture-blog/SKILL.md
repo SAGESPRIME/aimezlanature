@@ -1,0 +1,85 @@
+---
+name: ecriture-blog
+description: Règles d'écriture humaine d'Aimez la Nature (d'après Wikipédia « Signs of AI writing », WP:AISIGNS). À charger AVANT d'écrire, de réécrire ou de relire un article du blog, une FAQ ou tout texte éditorial du site aimezlanature.fr, et avant d'envoyer un brouillon dans Sanity.
+---
+
+# Écrire les articles d'Aimez la Nature comme un humain
+
+Le marchand exige que chaque article se lise comme écrit par quelqu'un qui vend des perles de
+céramique EM depuis 2019, pas par une machine. Ces règles sont **strictes** : un brouillon
+qui en enfreint une n'est pas livré. Le contrôle `npm run check:style` les vérifie
+automatiquement (bloquant pour les brouillons) ; il ne remplace pas la relecture.
+
+Les règles du site restent valables en même temps : aucune promesse de santé
+(`contenu/allegations.json`, `npm run check:allegations`), sources officielles nommées,
+au moins 3 liens internes par article (`npm run check:seo`).
+
+## Les 10 règles
+
+**1. Pas de vocabulaire « IA ».** Interdits : crucial, méticuleux, pierre angulaire,
+incontournable, révolutionnaire, un véritable…, en constante évolution, à l'ère de, de nos
+jours, plongeons dans, témoigne de, mettre en lumière, jouer un rôle clé ; en anglais
+delve, deep dive, tapestry, landscape, testament, pivotal, robust, meticulous, showcase,
+underscore, foster. Liste complète : `references/lexique.md`.
+- ✗ « Le charbon joue un rôle crucial dans la filtration. »
+- ✓ « Le charbon actif retient le chlore : c'est lui qui change le goût. »
+
+**2. Pas de gérondif d'analyse en fin de phrase** (« …, soulignant », « reflétant »,
+« illustrant », « contribuant à », « témoignant de »). Couper la phrase ou dire le fait.
+- ✗ « Les ventes de gourdes ont doublé, reflétant une prise de conscience. »
+- ✓ « Nous avons vendu deux fois plus de gourdes en 2025 qu'en 2024. »
+
+**3. Pas de règle de trois systématique, pas de parallélisme négatif.** Une énumération a
+le nombre d'éléments qu'exige le sujet (deux, quatre…), pas trois par réflexe. Jamais
+« ce n'est pas seulement X, mais Y », « non seulement… mais aussi », « bien plus qu'un… ».
+- ✗ « Ce n'est pas seulement une carafe, c'est un mode de vie. »
+- ✓ « La carafe reste au frigo ; on la remplit au robinet le soir. »
+
+**4. Pas d'attribution vague.** Jamais « les experts estiment », « des études montrent »,
+« selon plusieurs sources ». Nommer qui, quoi, quand, dans la même phrase, et ajouter la
+source dans `sources` (`scripts/contenu-seo/sources.mjs`). Sans source, retirer la phrase.
+- ✗ « Des études montrent que le chlore s'évapore. »
+- ✓ « D'après la fiche de l'Anses sur le chlore, une carafe ouverte au réfrigérateur en
+  perd l'essentiel en quelques heures. »
+
+**5. Pas de phrase sur l'importance, l'héritage, le symbole ou « les débats plus larges »
+du sujet.** Le lecteur veut savoir quoi faire, pas pourquoi le sujet compte.
+
+**6. Pas de section formulaire** (« Défis et perspectives », « Enjeux », « Conclusion »)
+ni de fin en « Malgré ces défis… », « En somme », « Au final ». Chaque titre de section dit
+ce qu'elle apprend (« Combien de temps laisser les perles dans la carafe »). La dernière
+section se termine sur un fait ou un conseil concret.
+
+**7. Pas de ton brochure** : niché au cœur de, à couper le souffle, riche patrimoine,
+havre de paix, expérience unique, cadre idyllique.
+
+**8. Rythme et forme.** Mélanger phrases courtes (4 à 8 mots) et longues (25 mots et
+plus). Des chiffres précis (grammes, jours, euros, dates) plutôt que des qualificatifs.
+Gras réservé à 2 ou 3 informations par article ; listes à puces seulement pour des étapes
+ou des éléments vraiment parallèles, jamais pour un raisonnement (écrire un paragraphe).
+
+**9. Un point de vue et du concret, sans méta-commentaire.** Écrire « nous » (Aimez la
+Nature) : ce que nous avons testé, ce que les clients nous disent, nos erreurs. Exemples
+réels : « une carafe de 1 litre », « au bout de trois semaines ». Interdits : « il est
+important de noter que », « il convient de souligner », « dans cet article nous allons »,
+« comme nous l'avons vu », « n'hésitez pas à », « vous l'aurez compris ».
+- ✗ « Il est important de noter que les perles ne remplacent pas un filtre. »
+- ✓ « Les perles ne retiennent ni le plomb ni les nitrates. Pour ça, il faut un filtre. »
+
+**10. Relecture finale.** Relire phrase par phrase et supprimer toute phrase qui pourrait
+illustrer la page Wikipédia WP:AISIGNS : phrase creuse, superlatif sans preuve, transition
+inutile, résumé de ce qui vient d'être dit.
+
+## Procédure (à suivre pour chaque article)
+1. Écrire le brouillon dans un lot `scripts/contenu-seo/lots/NN-….mjs` (outils `redaction.mjs`,
+   `sources.mjs`), en appliquant les règles dès le premier jet.
+2. Appliquer au seed : `node scripts/contenu-seo/appliquer.mjs NN` puis
+   `npm run check:style` (aucune erreur), `npm run check:allegations`, `npm run check:seo`.
+3. Lire chaque signalement « ⚠️ » (rythme, listes, « robuste ») et corriger s'il est fondé.
+4. Faire la relecture de la règle 10 à voix haute, mentalement : si une phrase sonne
+   « générée », la réécrire avec un fait.
+5. Seulement alors : `appliquer.mjs NN --sanity` (brouillon), le marchand relit et publie.
+
+Pour vérifier un seul article : `node scripts/check-style.mjs contenu/seed.ndjson --id=article-xxx`.
+Pour contrôler ce qui est en ligne, exporter les articles de Sanity en ndjson et passer le
+fichier en argument.
