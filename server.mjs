@@ -35,12 +35,13 @@ import express from 'express';
 import http from 'node:http';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { ENTETES_SECURITE } from './src/data/securite.mjs';
 import { chargerRegles, creerResolveur } from './src/data/redirections.mjs';
 import { ipClient, cleDeLimite, adressePrivee } from './src/data/ip-client.mjs';
 import { creerLimiteurGlobal } from './src/data/debit-global.mjs';
+import { urlsDuSitemap, corpsIndexNow, POINT_INDEXNOW } from './src/data/indexnow.mjs';
 
 const ICI = fileURLToPath(new URL('.', import.meta.url));
 const CLIENT = join(ICI, 'dist', 'client');
@@ -354,6 +355,33 @@ if (ENVOIS_AUTO && (process.env.PRO_SECRET ?? '').length >= 32) {
       .catch((e) => console.error('[taches] :', e?.message ?? e));
   setTimeout(lancer, 30_000).unref();
   setInterval(lancer, 5 * 60_000).unref();
+}
+
+// ── IndexNow : nouvelles pages signalées à Bing & co (src/data/indexnow.mjs) ──
+// Une fois par démarrage de la PRODUCTION (chaque déploiement suit une
+// publication) : la liste du sitemap part vers IndexNow. Jamais depuis la
+// recette (pages non indexables). Échec → journal seulement.
+if (!RECETTE && process.env.SOURCE_COMMIT) {
+  setTimeout(() => {
+    try {
+      const origine = 'https://aimezlanature.fr';
+      const urls = readdirSync(CLIENT)
+        .filter((f) => /^sitemap-\d+\.xml$/.test(f))
+        .flatMap((f) => urlsDuSitemap(readFileSync(join(CLIENT, f), 'utf8')));
+      const corps = corpsIndexNow(urls, origine);
+      if (corps.urlList.length === 0) return;
+      fetch(POINT_INDEXNOW, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json; charset=utf-8' },
+        body: JSON.stringify(corps),
+        signal: AbortSignal.timeout(20_000),
+      })
+        .then((r) => console.log(`[indexnow] ${corps.urlList.length} URL signalées (HTTP ${r.status})`))
+        .catch((e) => console.error('[indexnow] :', e?.message ?? e));
+    } catch (e) {
+      console.error('[indexnow] :', /** @type {any} */ (e)?.message ?? e);
+    }
+  }, 60_000).unref();
 }
 
 // Arrêt propre lors d'un redéploiement : Coolify envoie SIGTERM, on finit les

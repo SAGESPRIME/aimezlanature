@@ -27,6 +27,20 @@ for (const d of documents) {
   const id = String(d._id).replace(/^drafts\./, '');
   if (seul && id !== seul) continue;
   const brouillon = String(d._id).startsWith('drafts.');
+  // GEO (skill seo-geo) : ce qui fait citer un article par les moteurs IA.
+  // Signalements seulement : réponse directe en tête, sources, fraîcheur.
+  if (d._type === 'article') {
+    const geo = [];
+    if (!String(d.reponseCourte ?? '').trim()) geo.push('pas de réponse courte en tête (answer-first)');
+    if ((d.sources ?? []).length < 2) geo.push(`${(d.sources ?? []).length} source(s) citée(s), 2 minimum`);
+    const maj = d.dateMiseAJour ?? d.datePublication;
+    if (maj && Date.now() - Date.parse(maj) > 365 * 86400_000) geo.push(`dernière mise à jour le ${maj} : à relire et dater (fraîcheur)`);
+    for (const g of geo) {
+      console.log(`⚠️  ${brouillon ? '(brouillon) ' : ''}${id} [GEO] ${g}`);
+      signalements++;
+      parDoc[id] = (parDoc[id] ?? 0) + 1;
+    }
+  }
   for (const c of analyser(extraireArticle(d), regles, mesures)) {
     const bloquant = brouillon && !c.vigilance;
     const ligne = `${bloquant ? '❌' : '⚠️ '} ${brouillon ? '(brouillon) ' : ''}${id} [règle ${c.regle} · ${c.id}] « ${c.extrait} » — ${c.raison}`;
