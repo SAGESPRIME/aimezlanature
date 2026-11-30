@@ -17,8 +17,11 @@
 
   var session = null;
   try { session = JSON.parse(sessionStorage.getItem('aln_paiement_v1')); } catch (e) { /* stockage bloqué */ }
+  // Retour : le panier du site, ou l'espace revendeurs (/pro/).
+  var retour = session && session.retour === '/pro/' ? '/pro/' : '/panier/';
+  document.querySelectorAll('[data-retour]').forEach(function (a) { a.setAttribute('href', retour); });
   if (!session || !session.clientSecret || !session.cleStripe) {
-    window.location.replace('/panier/');
+    window.location.replace(retour);
     return;
   }
 

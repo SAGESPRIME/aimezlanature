@@ -7,6 +7,7 @@ import { verifierLimite, reponseTropDAppels, PLAFONDS } from '../../lib/rateLimi
 import { MARQUE_SESSION } from '../../lib/marque-stripe';
 import { origineSite } from '../../lib/origine';
 import { fraisLivraison } from '../../data/livraison.mjs';
+import { optionsPaiement } from '../../data/paiement-integre.mjs';
 
 // Route exécutée à la demande : le reste du site reste statique.
 export const prerender = false;
@@ -117,23 +118,14 @@ export const POST: APIRoute = async ({ request }) => {
   // Adresse de retour tirée de la configuration, jamais de la requête : voir
   // src/lib/origine.ts (url.origin valait http://localhost:4321).
   const origine = origineSite();
-  // Paiement INTÉGRÉ au site (/paiement/) quand la clé publique Stripe est
-  // configurée et que le panier le demande ; sinon page Stripe hébergée.
-  const clePublique = process.env.STRIPE_PUBLISHABLE_KEY ?? '';
-  const modeCle = (k: string) => (/_live_/.test(k) ? 'live' : /_test_/.test(k) ? 'test' : '?');
-  const integre =
-    body?.integre === true &&
-    /^pk_(live|test)_[A-Za-z0-9]+$/.test(clePublique) &&
-    modeCle(clePublique) === modeCle(key); // clé publique et clé secrète du même mode
-  if (integre) {
-    form.set('ui_mode', 'embedded');
-    form.set('return_url', `${origine}/commande-confirmee/?session_id={CHECKOUT_SESSION_ID}`);
-  } else {
-    form.set('success_url', `${origine}/commande-confirmee/?session_id={CHECKOUT_SESSION_ID}`);
-    form.set('cancel_url', `${origine}/panier/`);
-  }
-  // Pas d'adresse de facturation obligatoire : Stripe ne la demande que si le
-  // moyen de paiement l'exige (un bloc de champs de moins pour le client).
+  // Paiement intégré au site (/paiement/) ou page Stripe hébergée.
+  const { integre, clePublique } = optionsPaiement(form, {
+    demande: body?.integre === true,
+    cleSecrete: key,
+    clePublique: process.env.STRIPE_PUBLISHABLE_KEY,
+    origine,
+    annulation: '/panier/',
+  });
   // Pays de livraison = ceux que couvrent les CGV (article 4 : France
   // métropolitaine). Le tunnel acceptait aussi BE, LU et CH alors que les CGV
   // ne prévoient ni ces livraisons ni leurs frais (douane pour la Suisse) :
