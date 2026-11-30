@@ -89,7 +89,7 @@
       "regle": 11,
       "niveau": "vigilance",
       "mot": true,
-      "motif": "(?<!sans )dangers?|dangereu(x|se|ses)|arnaques?|étouffements?|ne désinfecte(nt)? pas|ne (font|fait) pas|(pas|non) potable|ne rend(ent)? pas (l['’]eau )?potable|métaux lourds|pesticides?|nitrates?|virus|bactéries?(?! lactiques| photosynthétiques)",
+      "motif": "(?<!sans )dangers?|dangereu(x|se|ses)|arnaques?|étouffements?|ne désinfecte(nt)? pas|ne (font|fait) pas|(pas|non) potable|ne rend(ent)? pas (l['’]eau )?potable|métaux lourds|pesticides?|nitrates?|virus|bactérie(?!s? (?:lactiques|photosynthétiques))s?",
       "raison": "Charte du 01/12 : vocabulaire anxiogène. Préférer le cadre d'usage positif (eau du robinet, potable en France), « précautions d'usage », « sans danger ? »."
     }
   ],
