@@ -219,3 +219,11 @@ illisible sans jeton, l'email n'est pas dans l'identifiant).
 - **Emails commerciaux** : « autorisés » pendant 3 ans après le dernier achat (règle CNIL des
   clients existants, produits analogues, lien de désinscription dans chaque email) ; au-delà,
   « hors délai » ; « Désinscrit » à poser dès qu'un client le demande.
+
+## Écrire un article
+
+Toujours avec le skill `.claude/skills/ecriture-blog` (règles d'écriture humaine d'après
+WP:AISIGNS) : `npm run check:style` refuse un brouillon d'article ou de FAQ qui contient du
+vocabulaire « IA », un gérondif d'analyse en fin de phrase, un « pas seulement… mais », une
+attribution vague, un titre ou une conclusion formulaire, un ton brochure ou un
+méta-commentaire (`contenu/style.json`). Les articles déjà publiés ne sont que signalés.
