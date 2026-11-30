@@ -462,5 +462,73 @@
  {
   "source": "/blog/les-differents-usages-des-perles-de-ceramique",
   "destination": "/utilisations/"
+ },
+ {
+  "source": "/sitemap.xml",
+  "destination": "/sitemap-index.xml"
+ },
+ {
+  "source": "/sitemap.xml/",
+  "destination": "/sitemap-index.xml"
+ },
+ {
+  "source": "/sitemap_index.xml",
+  "destination": "/sitemap-index.xml"
+ },
+ {
+  "source": "/sitemap_index.xml/",
+  "destination": "/sitemap-index.xml"
+ },
+ {
+  "source": "/post-sitemap.xml",
+  "destination": "/sitemap-index.xml"
+ },
+ {
+  "source": "/post-sitemap.xml/",
+  "destination": "/sitemap-index.xml"
+ },
+ {
+  "source": "/page-sitemap.xml",
+  "destination": "/sitemap-index.xml"
+ },
+ {
+  "source": "/page-sitemap.xml/",
+  "destination": "/sitemap-index.xml"
+ },
+ {
+  "source": "/product-sitemap.xml",
+  "destination": "/sitemap-index.xml"
+ },
+ {
+  "source": "/product-sitemap.xml/",
+  "destination": "/sitemap-index.xml"
+ },
+ {
+  "source": "/product_cat-sitemap.xml",
+  "destination": "/sitemap-index.xml"
+ },
+ {
+  "source": "/product_cat-sitemap.xml/",
+  "destination": "/sitemap-index.xml"
+ },
+ {
+  "source": "/category-sitemap.xml",
+  "destination": "/sitemap-index.xml"
+ },
+ {
+  "source": "/category-sitemap.xml/",
+  "destination": "/sitemap-index.xml"
+ },
+ {
+  "source": "/wp-sitemap.xml",
+  "destination": "/sitemap-index.xml"
+ },
+ {
+  "source": "/wp-sitemap.xml/",
+  "destination": "/sitemap-index.xml"
+ },
+ {
+  "source": "/wp-sitemap-(.*)",
+  "destination": "/sitemap-index.xml"
  }
 ]
