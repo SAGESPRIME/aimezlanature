@@ -25,7 +25,7 @@ import Icon from '../components/Icon.astro';
   <section class="px-4 sm:px-6 pb-20">
     <div class="max-w-5xl mx-auto">
       <p class="mb-6 text-sm">
-        <a href="/panier/" class="lien-souligne text-foret font-semibold">← Modifier mon panier</a>
+        <a href="/panier/" data-retour class="lien-souligne text-foret font-semibold">← Modifier mon panier</a>
       </p>
 
       <div id="paiement-attente" class="rounded-xl border border-pierre bg-white p-8 text-center text-gris" aria-live="polite">
@@ -34,7 +34,7 @@ import Icon from '../components/Icon.astro';
       <div id="paiement-erreur" hidden role="alert" class="rounded-xl border border-pierre bg-white p-8 text-center">
         <p class="text-encre font-semibold mb-2">Le formulaire de paiement n'a pas pu s'afficher.</p>
         <p class="text-gris text-sm mb-5">Votre panier est conservé. Réessayez depuis le panier, ou écrivez-nous à commande@aimezlanature.fr.</p>
-        <a href="/panier/" class="bouton bouton-plein">Retour au panier</a>
+        <a href="/panier/" data-retour class="bouton bouton-plein">Retour au panier</a>
       </div>
       <div id="paiement-stripe" class="rounded-xl bg-white min-h-[400px]"></div>
 

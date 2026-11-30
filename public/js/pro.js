@@ -61,14 +61,22 @@
       var erreur = champ('erreur');
       erreur.hidden = true;
       payer.disabled = true;
-      payer.textContent = 'Redirection vers le paiement…';
+      payer.textContent = 'Préparation du paiement…';
       fetch('/api/pro/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ items: l.map(function (x) { return { slug: x.slug, qty: x.qty }; }) }),
+        body: JSON.stringify({ items: l.map(function (x) { return { slug: x.slug, qty: x.qty }; }), integre: true }),
       })
         .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
         .then(function (res) {
+          if (res.ok && res.d.clientSecret) {
+            // Paiement intégré au site (/paiement/), retour vers l'espace pro.
+            try {
+              sessionStorage.setItem('aln_paiement_v1', JSON.stringify({ clientSecret: res.d.clientSecret, cleStripe: res.d.cleStripe, retour: '/pro/' }));
+              window.location.href = '/paiement/';
+              return;
+            } catch (e) { throw new Error('Le paiement est momentanément indisponible.'); }
+          }
           if (res.ok && res.d.url) { window.location.href = res.d.url; return; }
           if (res.d && /session/.test(res.d.error || '')) { window.location.href = '/pro/connexion/'; return; }
           throw new Error((res.d && res.d.error) || 'Le paiement est momentanément indisponible.');

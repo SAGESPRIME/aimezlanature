@@ -5,6 +5,7 @@ import { verifierLimite, reponseTropDAppels, PLAFONDS } from '../../../lib/rateL
 import { MARQUE_SESSION } from '../../../lib/marque-stripe';
 import { origineSite } from '../../../lib/origine';
 import { sessionPro } from '../../../lib/pro';
+import { optionsPaiement } from '../../../data/paiement-integre.mjs';
 
 export const prerender = false;
 
@@ -29,7 +30,7 @@ export const POST: APIRoute = async ({ request, cookies }) => {
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) return json({ error: "Le paiement en ligne n'est pas encore activé." }, 503);
 
-  let body: { items?: unknown };
+  let body: { items?: unknown; integre?: boolean };
   try {
     body = await request.json();
   } catch {
@@ -46,9 +47,13 @@ export const POST: APIRoute = async ({ request, cookies }) => {
   form.set('metadata[revendeur]', pro._id);
   form.set('locale', 'fr');
   form.set('adaptive_pricing[enabled]', 'false');
-  form.set('success_url', `${origine}/commande-confirmee/?session_id={CHECKOUT_SESSION_ID}`);
-  form.set('cancel_url', `${origine}/pro/`);
-  form.set('billing_address_collection', 'required');
+  const { integre, clePublique } = optionsPaiement(form, {
+    demande: body?.integre === true,
+    cleSecrete: key,
+    clePublique: process.env.STRIPE_PUBLISHABLE_KEY,
+    origine,
+    annulation: '/pro/',
+  });
   form.set('shipping_address_collection[allowed_countries][0]', 'FR');
   form.set('phone_number_collection[enabled]', 'true');
   if (pro.email) form.set('customer_email', pro.email);
@@ -78,6 +83,7 @@ export const POST: APIRoute = async ({ request, cookies }) => {
       console.error('Stripe (pro):', data?.error?.message);
       return json({ error: 'Le paiement est momentanément indisponible.' }, 502);
     }
+    if (integre) return json({ clientSecret: data.client_secret, cleStripe: clePublique, montant: commande.total });
     return json({ url: data.url, montant: commande.total });
   } catch (e) {
     console.error('Stripe injoignable (pro):', e);
