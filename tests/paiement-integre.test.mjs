@@ -25,3 +25,12 @@ test('hébergé : non demandé, clé absente, ou modes différents', () => {
     assert.equal(f.get('cancel_url'), 'https://aimezlanature.fr/pro/');
   }
 });
+
+test('carte bancaire uniquement, dans les deux modes', () => {
+  for (const demande of [true, false]) {
+    const f = new URLSearchParams();
+    optionsPaiement(f, { ...base, demande, cleSecrete: 'rk_live_x', clePublique: 'pk_live_abc' });
+    assert.equal(f.get('payment_method_types[0]'), 'card');
+    assert.equal(f.get('payment_method_types[1]'), null);
+  }
+});

@@ -30,6 +30,10 @@ export function optionsPaiement(form, { demande, cleSecrete, clePublique = '', o
     form.set('success_url', retour);
     form.set('cancel_url', `${origine}${annulation}`);
   }
+  // Carte bancaire uniquement (choix du marchand) : saisie, Apple Pay ou
+  // Google Pay (cartes enregistrées dans le téléphone). Ni Link, ni Bancontact,
+  // ni EPS, quels que soient les réglages du tableau de bord Stripe.
+  form.set('payment_method_types[0]', 'card');
   // Pas d'adresse de facturation obligatoire : Stripe ne la demande que si le
   // moyen de paiement l'exige (un bloc de champs de moins pour le client).
   return { integre, clePublique: integre ? clePublique : '' };
