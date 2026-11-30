@@ -34,6 +34,9 @@ export function optionsPaiement(form, { demande, cleSecrete, clePublique = '', o
   // Google Pay (cartes enregistrées dans le téléphone). Ni Link, ni Bancontact,
   // ni EPS, quels que soient les réglages du tableau de bord Stripe.
   form.set('payment_method_types[0]', 'card');
+  // Link (paiement en 1 clic de Stripe) est rattaché à la carte : il faut le
+  // masquer explicitement, sinon son bouton vert s'affiche en tête du formulaire.
+  form.set('wallet_options[link][display]', 'never');
   // Pas d'adresse de facturation obligatoire : Stripe ne la demande que si le
   // moyen de paiement l'exige (un bloc de champs de moins pour le client).
   return { integre, clePublique: integre ? clePublique : '' };

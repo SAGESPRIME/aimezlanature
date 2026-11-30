@@ -32,5 +32,6 @@ test('carte bancaire uniquement, dans les deux modes', () => {
     optionsPaiement(f, { ...base, demande, cleSecrete: 'rk_live_x', clePublique: 'pk_live_abc' });
     assert.equal(f.get('payment_method_types[0]'), 'card');
     assert.equal(f.get('payment_method_types[1]'), null);
+    assert.equal(f.get('wallet_options[link][display]'), 'never');
   }
 });
