@@ -5,6 +5,8 @@ import { creditsAffiches } from '../data/photosSite';
 import EnTetePage from '../components/EnTetePage.astro';
 
 const credits = creditsAffiches();
+// Section affichée seulement s'il reste une photo à créditer (obligation des licences CC BY).
+const aCrediter = credits.libres.length + credits.studio.length > 0;
 
 const metaTitle = 'Mentions légales | Aimez la Nature';
 const metaDescription =
@@ -60,11 +62,11 @@ const metaDescription =
           L'ensemble des contenus présents sur ce site (textes, visuels, marque, logo) est protégé
           par le droit de la propriété intellectuelle. Toute reproduction, représentation ou
           diffusion, totale ou partielle, sans autorisation préalable de SAS Naturalis Vert est
-          interdite, à l'exception des photographies d'ambiance sous licence libre listées
-          ci-dessous, qui restent la propriété de leurs auteurs.
+          interdite{aCrediter && ", à l'exception des photographies sous licence libre listées ci-dessous, qui restent la propriété de leurs auteurs"}.
         </p>
       </div>
 
+      {aCrediter && (
       <div>
         <h2 id="credits-photos" class="font-display text-2xl text-foret mb-3">Crédits photos</h2>
         <p class="mb-3">
@@ -83,6 +85,7 @@ const metaDescription =
           ))}
         </ul>
       </div>
+      )}
 
       <div>
         <h2 class="font-display text-2xl text-foret mb-3">Données personnelles</h2>
