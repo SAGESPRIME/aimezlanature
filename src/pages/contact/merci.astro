@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EnTetePage from '../../components/EnTetePage.astro';
+---
+
+<BaseLayout title="Message envoyé | Aimez la Nature" description="Votre message a bien été envoyé à Aimez la Nature." noindex>
+  <EnTetePage>
+    <Fragment slot="titre">Merci, votre message est envoyé</Fragment>
+    <p>Nous vous répondons sous 24 h ouvrées, à l'adresse email que vous avez indiquée. Pensez à vérifier vos courriers indésirables.</p>
+  </EnTetePage>
+  <section class="px-4 sm:px-6 pb-20">
+    <div class="max-w-3xl mx-auto flex flex-wrap gap-4">
+      <a href="/perles-ceramique-em/" class="bouton bouton-plein">Voir nos perles</a>
+      <a href="/faq/" class="bouton bouton-contour">Questions fréquentes</a>
+    </div>
+  </section>
+</BaseLayout>
