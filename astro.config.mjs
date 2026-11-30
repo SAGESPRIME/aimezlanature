@@ -101,6 +101,7 @@ export default defineConfig({
       filter: (page) =>
         !page.includes('/commande-confirmee') &&
         !page.includes('/revendeurs/merci') &&
+        !page.includes('/contact/merci') &&
         !page.includes('/avis/merci') &&
         !page.includes('/panier') &&
         !page.includes('/paiement') &&

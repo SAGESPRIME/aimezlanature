@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import EnTetePage from '../../components/EnTetePage.astro';
+import { CHAMP_PIEGE, CHAMP_HORODATAGE } from '../../lib/antispam';
+
+const champ =
+  'w-full rounded-xl border border-pierre bg-white px-4 py-3 text-base text-encre placeholder:text-gris focus:border-foret focus:outline-none focus:ring-2 focus:ring-foret';
+const etiquette = 'mb-1.5 block text-sm font-semibold text-encre';
+
+const metaTitle = 'Contact | Aimez la Nature';
+const metaDescription =
+  'Contactez Aimez la Nature par email pour toute question sur nos Perles de Céramique EM® ou votre commande. Réponse sous 24 h ouvrées.';
+---
+
+<BaseLayout title={metaTitle} description={metaDescription}>
+  <!-- HERO -->
+  <EnTetePage surTitre="Contact">
+    <Fragment slot="titre">Une question ? Écrivez-nous</Fragment>
+    <p>
+      Notre équipe répond sous 24 h ouvrées, que ce soit pour une commande, un conseil
+      d'usage ou une question sur nos produits.
+    </p>
+  </EnTetePage>
+
+  <!-- FORMULAIRE -->
+  <section class="pt-14 lg:pt-16 px-4 sm:px-6 bg-white" aria-labelledby="formulaire-titre">
+    <div class="max-w-3xl mx-auto">
+      <h2 id="formulaire-titre" class="font-display text-3xl text-foret mb-2">Envoyer un message</h2>
+      <p class="text-sm text-gris mb-6">Tous les champs sont obligatoires, sauf le numéro de commande.</p>
+      <form method="post" action="/api/contact" data-formulaire-contact class="relative grid gap-5 rounded-xl border border-ligne bg-coquille p-6 sm:p-8">
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label class={etiquette} for="c-nom">Nom</label>
+            <input id="c-nom" name="nom" type="text" required maxlength="80" autocomplete="name" class={champ} />
+          </div>
+          <div>
+            <label class={etiquette} for="c-email">Email</label>
+            <input id="c-email" name="email" type="email" required maxlength="120" autocomplete="email" inputmode="email" class={champ} />
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label class={etiquette} for="c-sujet">Sujet</label>
+            <select id="c-sujet" name="sujet" class={champ}>
+              <option value="produit">Question sur nos produits</option>
+              <option value="commande">Ma commande</option>
+              <option value="revendeur">Professionnels et revendeurs</option>
+              <option value="autre">Autre demande</option>
+            </select>
+          </div>
+          <div>
+            <label class={etiquette} for="c-commande">N° de commande <span class="font-normal text-gris">(facultatif)</span></label>
+            <input id="c-commande" name="commande" type="text" maxlength="30" placeholder="ALN-…" class={champ} />
+          </div>
+        </div>
+        <div>
+          <label class={etiquette} for="c-message">Message</label>
+          <textarea id="c-message" name="message" required minlength="10" maxlength="3000" rows="6" class={champ} placeholder="Votre question, en quelques lignes."></textarea>
+        </div>
+
+        {/* Champ piège anti-robot : invisible et hors du parcours clavier. */}
+        <div class="pointer-events-none absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+          <label for="c-piege">Ne pas remplir</label>
+          <input id="c-piege" name={CHAMP_PIEGE} type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <input type="hidden" name={CHAMP_HORODATAGE} value="" data-horodatage />
+
+        <div>
+          <button type="submit" class="bouton bouton-plein w-full sm:w-auto">Envoyer mon message</button>
+          <p data-statut-formulaire role="alert" aria-live="polite" class="hidden mt-3 text-sm text-[#B91C1C]"></p>
+          <p class="mt-4 text-xs text-gris">
+            Vos informations servent uniquement à vous répondre ; elles ne sont ni conservées sur le site
+            ni transmises à des tiers. Voir les <a href="/mentions-legales/" class="underline">mentions légales</a>.
+          </p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- MOYENS DE CONTACT -->
+  <section class="py-16 lg:py-20 px-4 sm:px-6 bg-white" aria-labelledby="moyens-titre">
+    <div class="max-w-3xl mx-auto grid sm:grid-cols-2 gap-5">
+      <div class="rounded-xl border border-ligne p-6">
+        <p class="font-semibold text-encre mb-2">Par email</p>
+        <p class="text-sm text-gris mb-3">
+          Si vous préférez votre messagerie.
+        </p>
+        <a href="mailto:contact@aimezlanature.fr" class="text-foret font-semibold hover:underline">
+          contact@aimezlanature.fr
+        </a>
+      </div>
+      <div class="rounded-xl border border-ligne p-6">
+        <p class="font-semibold text-encre mb-2">Par courrier</p>
+        <p class="text-sm text-gris mb-3">
+          Siège social de la société.
+        </p>
+        <address class="not-italic text-encre leading-relaxed">
+          SAS Naturalis Vert — Aimez la Nature<br />
+          145 rue de Noisy-le-Sec, CS 20008<br />
+          93260 Les Lilas cedex, France
+        </address>
+      </div>
+    </div>
+    <div class="max-w-3xl mx-auto mt-6">
+      <p class="flex items-start gap-2 text-sm text-gris bg-anis-pale rounded-xl px-5 py-4">
+        <Icon name="bulb" class="w-4 h-4 mt-0.5 flex-shrink-0 text-foret" />
+        <span>
+          Pour commander, ajoutez vos produits au panier depuis leur fiche et réglez en ligne
+          par paiement sécurisé. La plupart
+          des questions courantes (livraison, paiement, garantie) sont déjà traitées dans notre{' '}
+          <a href="/faq/" class="text-foret font-semibold hover:underline">FAQ</a>.
+        </span>
+      </p>
+    </div>
+  </section>
+  <script src="/js/contact.js" defer></script>
+</BaseLayout>
