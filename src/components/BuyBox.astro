@@ -88,7 +88,7 @@ const tousOfferts = tiers.every((t) => offerte(t.qty));
             <span class="block text-sm text-gris">
               {t.discountPercent > 0 ? (
                 <>
-                  <s class="text-pierre-fonce">{fmtPrice(product.priceCurrent)} €</s>{' '}
+                  <s class="text-gris">{fmtPrice(product.priceCurrent)} €</s>{' '}
                   <strong class="font-semibold text-foret">{fmtPrice(t.unitPrice)} €</strong> / unité
                 </>
               ) : (
@@ -110,7 +110,7 @@ const tousOfferts = tiers.every((t) => offerte(t.qty));
               {fmtPrice(t.total)} €
             </span>
             {t.saving > 0 && (
-              <span class="mt-1.5 inline-block rounded-full bg-anis-clair px-2.5 py-0.5 text-xs font-bold text-foret">
+              <span class="mt-1.5 inline-block rounded-full bg-anis-clair px-2.5 py-0.5 text-xs font-bold text-foret-fonce">
                 Économisez {fmtPrice(t.saving)} €
               </span>
             )}

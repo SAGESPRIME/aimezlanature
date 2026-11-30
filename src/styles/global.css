@@ -219,6 +219,9 @@ footer :focus-visible {
 /* Lien de pied de page : soulignement qui se déploie depuis la gauche. */
 .lien-pied {
   position: relative;
+  /* Zone tactile plus haute sur mobile, sans changer l'apparence. */
+  display: inline-block;
+  padding-block: 0.375rem;
   transition: color 0.2s ease-out;
 }
 .lien-pied:hover,
@@ -546,7 +549,7 @@ footer :focus-visible {
 /* ── Fiche produit : bandeau « Livraison offerte » (BuyBox.astro) ──────────
    Le camion entre une fois depuis la gauche, puis un reflet balaie le bandeau
    trois fois. Uniquement si le visiteur n'a pas demandé moins d'animations. */
-.livraison-offerte { position: relative; overflow: hidden; }
+.livraison-offerte { position: relative; overflow: hidden; isolation: isolate; }
 @media (prefers-reduced-motion: no-preference) {
   .livraison-camion { animation: camion-arrive 0.9s cubic-bezier(0.23, 1, 0.32, 1) 0.3s both; }
   .livraison-camion svg { animation: camion-roule 0.5s ease-in-out 1.2s 3 alternate; }
@@ -556,6 +559,9 @@ footer :focus-visible {
     inset: 0;
     background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.7) 50%, transparent 70%);
     transform: translateX(-100%);
+    /* Derrière le texte (audit ui-taste) : le reflet balaie le fond du bandeau
+       sans jamais effacer « Livraison offerte » pendant qu'on le lit. */
+    z-index: -1;
     animation: reflet-livraison 1.6s ease-in-out 1.4s 3;
     pointer-events: none;
   }
@@ -569,4 +575,9 @@ footer :focus-visible {
 }
 @keyframes reflet-livraison {
   to { transform: translateX(100%); }
+}
+
+/* Fil d'Ariane : zones tactiles plus hautes sur écran tactile (audit ui-taste). */
+@media (pointer: coarse) {
+  nav[aria-label="Fil d'Ariane"] a { display: inline-block; padding-block: 0.5rem; }
 }
