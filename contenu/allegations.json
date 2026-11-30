@@ -60,6 +60,18 @@
       "niveau": "vigilance",
       "motif": "antioxyd|probiotique|anti-?oxyd",
       "raison": "vocabulaire du fabricant : à attribuer (« selon le fabricant »)"
+    },
+    {
+      "id": "dynamisation-pseudo",
+      "niveau": "erreur",
+      "motif": "hydratation cellulaire|aquaporines?|infrarouges? lointains|tension superficielle|\\b\\d+\\s?hz\\b|fr[ée]quences? (naturelles|vibratoires|bénéfiques)|restructur\\w*|structure mol[ée]culaire",
+      "raison": "théorie de la « dynamisation » sans preuve publiée (structure, fréquences, hydratation cellulaire)"
+    },
+    {
+      "id": "eau-dynamisee",
+      "niveau": "vigilance",
+      "motif": "(dynamis(ent|e)|redynamis\\w*|revitalis(ent|e)) (l['’]|votre |son |leur )?eau|eau vivante",
+      "raison": "promesse que le produit « dynamise » l'eau : à éviter ; l'expression « eau dynamisée » reste permise si elle est expliquée"
     }
   ],
   "dette": [],

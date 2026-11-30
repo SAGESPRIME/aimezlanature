@@ -89,6 +89,19 @@ positif**, sans jamais promettre plus que la réalité (`check:allegations` rest
   cartouches, le geste simple (inspiration greenkoalas.com, sans reprendre ses promesses).
 - Le comparatif des solutions peut nommer ce que traite un osmoseur ; il ne dresse pas la
   liste de ce que les perles ne traitent pas.
+- « Eau dynamisée » (expression recherchée) : l'employer comme un nom courant, expliqué
+  (article `eau-dynamisee-perles-de-ceramique`), jamais comme un effet (« les perles
+  dynamisent l'eau » est signalé). Structure de l'eau, fréquences, infrarouges, tension
+  superficielle, hydratation cellulaire : refusés par `check:allegations`.
+
+## Pages de vente (accueil, fiches produit, encarts)
+Mêmes règles, plus celles des skills `copywriting` et `cro` (installés localement) :
+le client est le héros (problème → geste → réussite), Aimez la Nature est le guide.
+Une scène concrète vaut mieux qu'un adjectif (« la carafe sur la table », « les packs
+restent au magasin »). Preuve sociale : uniquement des extraits d'avis réels passés par
+`extraitAvis()` (src/data/reviews.ts), qui fait échouer le build si l'extrait n'est pas
+mot pour mot. Levée du risque : la garantie 30 jours (CGV art. 6), rien d'autre. Jamais de
+fausse urgence, de fausse rareté ni de chiffre sans source.
 
 ## Être cité par les moteurs IA (GEO)
 

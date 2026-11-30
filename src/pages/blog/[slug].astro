@@ -23,6 +23,8 @@ import TexteRiche from '../../components/texte/TexteRiche.astro';
 import { buildArticleSchema, buildFaqSchema } from '../../lib/seo';
 import { sourceImage } from '../../lib/cms/images';
 import EnTetePage from '../../components/EnTetePage.astro';
+import EncartProduit from '../../components/EncartProduit.astro';
+import { produitPourArticle } from '../../data/produitArticle';
 
 export async function getStaticPaths() {
   const articles = await getCollection('articles');
@@ -35,6 +37,10 @@ const PATH = `/blog/${article.id}/`;
 
 const faq = (a.faq ?? []).map((q) => ({ question: q.question, answer: q.reponse }));
 const sources = a.sources ?? [];
+// Encart produit après la 2e section (au milieu de la lecture), ou à la fin
+// d'un article court.
+const encart = produitPourArticle(article.id);
+const apresSection = Math.min(1, a.sections.length - 1);
 
 // Image de partage : fichier réellement émis dans le build (jpg pour les
 // réseaux qui n'affichent pas le WebP), sinon l'image par défaut du site.
@@ -95,6 +101,7 @@ const jsonLd = [
         <section aria-labelledby={`sec-${i}`}>
           <h2 id={`sec-${i}`} class="font-display text-3xl lg:text-[2.1rem] text-foret mb-5 leading-tight">{section.titre}</h2>
           <TexteRiche value={section.contenu} />
+          {i === apresSection && <div class="mt-10"><EncartProduit {...encart} /></div>}
         </section>
       ))}
     </div>

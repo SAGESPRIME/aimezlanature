@@ -1,0 +1,43 @@
+---
+/**
+ * Sous le bouton d'achat de la fiche produit : un avis réel mis en avant,
+ * le contenu du colis et le geste en 3 étapes. Répond aux deux hésitations
+ * du moment d'achat : « qu'est-ce que je reçois ? » et « c'est compliqué ? ».
+ */
+import { colis, gestes, avisMisEnAvant } from '../data/fichesProduit';
+
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+const contenu = colis[slug] ?? [];
+const avis = avisMisEnAvant(slug);
+---
+
+<div class="mt-8 space-y-6">
+  {avis && (
+    <figure class="border-l-2 border-anis pl-4">
+      <blockquote class="font-display text-xl leading-snug text-encre">« {avis.texte} »</blockquote>
+      <figcaption class="mt-2 text-sm text-gris">
+        <span class="etoiles" aria-hidden="true">★★★★★</span>
+        <span class="font-semibold text-encre ml-1">{avis.auteur}</span>, avis vérifié
+      </figcaption>
+    </figure>
+  )}
+  <div class="grid sm:grid-cols-2 gap-6 border-t border-ligne pt-6">
+    {contenu.length > 0 && (
+      <div>
+        <h2 class="font-semibold text-encre mb-2">Dans votre colis</h2>
+        <ul class="list-disc pl-5 space-y-1 text-sm text-gris leading-relaxed">
+          {contenu.map((c) => <li>{c}</li>)}
+        </ul>
+      </div>
+    )}
+    <div>
+      <h2 class="font-semibold text-encre mb-2">En 3 gestes</h2>
+      <ol class="list-decimal pl-5 space-y-1 text-sm text-gris leading-relaxed">
+        {gestes.map((g) => <li>{g}</li>)}
+      </ol>
+    </div>
+  </div>
+</div>
