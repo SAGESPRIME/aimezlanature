@@ -1,18 +1,19 @@
 ---
-// Bandeau de conversion compact — réutilisé en bas des guides et pages info.
+// Bandeau de conversion compact, réutilisé en bas des guides et pages info :
+// levée du risque (garantie 30 jours, CGV art. 6) plutôt qu'une promesse.
 import { products, SITE } from '../data/products';
 const packs = products.filter((p) => p.inStock);
 ---
 
 <section class="py-16 lg:py-20 px-4 sm:px-6 bg-nuit text-white" aria-labelledby="cta-packs-titre">
   <div class="max-w-5xl mx-auto text-center">
-    <p class="text-sm text-anis mb-3">Passer à l'action</p>
-    <h2 id="cta-packs-titre" class="font-display text-3xl lg:text-4xl mb-3">Prêt à purifier votre eau ?</h2>
+    <p class="text-sm text-anis mb-3">Essayer chez vous</p>
+    <h2 id="cta-packs-titre" class="font-display text-3xl lg:text-4xl mb-3">30 jours pour juger sur pièce, carafe en main</h2>
     <p class="text-anis-clair mb-10 max-w-xl mx-auto">
-      Perles de Céramique EM® authentiques, fabriquées au Japon. Livraison offerte avec {SITE.livraisonOfferteAvec},
-      garantie 30 jours, emballage sans plastique.
+      Perles de Céramique EM® authentiques, fabriquées au Japon, livrées dans un emballage sans plastique.
+      Livraison offerte avec {SITE.livraisonOfferteAvec}. Si les perles ne vous conviennent pas, nous vous remboursons.
     </p>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4 max-w-4xl mx-auto">
       {packs.map((p) => (
         <a
           href={`/perles-ceramique-em/${p.slug}/`}

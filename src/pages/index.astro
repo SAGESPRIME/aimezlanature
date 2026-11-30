@@ -11,6 +11,7 @@ import { conditionsPro } from '../data/revendeur';
 import CarteProduit from '../components/CarteProduit.astro';
 import BandeauLivraison from '../components/BandeauLivraison.astro';
 import { photoSite, cadrage, formatPhoto } from '../data/photosSite';
+import { extraitAvis } from '../data/reviews';
 import { buildFaqSchema, buildOrganizationSchema, buildWebSiteSchema } from '../lib/seo';
 
 
@@ -27,44 +28,40 @@ const websiteSchema = buildWebSiteSchema();
 // Les notes réelles restent dans le schema Product de chaque fiche.
 
 // Mode d'emploi : une vraie séquence, d'où la numérotation affichée.
+// Dosages et durées : guide du fabricant (scripts/contenu-seo/sources.mjs, « guide »).
 const steps = [
   {
     num: '01',
-    titre: 'Placez les perles dans votre eau',
-    texte: 'Déposez les perles au fond de votre carafe, bouilloire ou gourde. Aucun montage, aucun raccordement.',
+    titre: 'Déposez 15 perles par litre',
+    texte: 'Au fond de la carafe, de la bouilloire ou de la gourde. Rien à monter ni à brancher.',
   },
   {
     num: '02',
-    titre: 'L\'eau s\'améliore naturellement',
-    texte: 'En 30 minutes, le chlore est réduit, le goût s\'adoucit, le tartre diminue. Efficacité sur 3 à 6 mois.',
+    titre: 'Attendez 30 minutes',
+    texte: 'Selon le fabricant, le goût et l\'odeur de chlore s\'atténuent et le tartre se dépose moins. Les perles restent dans la carafe : vous la remplissez au robinet, comme avant.',
   },
   {
     num: '03',
-    titre: 'Régénérez par simple ébullition',
-    texte: 'Faites bouillir les perles 10 à 15 minutes pour leur redonner toute leur efficacité. Répétez tous les 3-6 mois.',
+    titre: 'Faites-les bouillir tous les 3 à 6 mois',
+    texte: '10 à 15 minutes dans une casserole d\'eau bouillante, et c\'est reparti. Plus de 10 ans d\'usage selon le fabricant.',
   },
 ];
 
-// Extraits d'avis clients RÉELS, copiés mot pour mot depuis le JSON-LD des
-// fiches produit d'aimezlanature.fr (relevé le 2026-07-20, avis 5/5 publiés
-// avec ces noms). Ne jamais remplacer par des témoignages rédigés : un avis
-// invérifiable = pratique commerciale trompeuse (art. L121-2 Code conso).
+// Notre histoire (accueil) : faits repris tels quels de src/pages/a-propos.astro.
+const histoire = [
+  { annee: '2013', texte: 'Notre fondatrice sort les bouteilles plastique de son quotidien.' },
+  { annee: '2019', texte: 'Elle découvre les perles de céramique EM : un objet simple, qui dure des années.' },
+  { annee: '2020', texte: 'Naissance d’Aimez la Nature, marque déposée à l’INPI, revendeur agréé EM.' },
+];
+
+// Extraits d'avis clients RÉELS, lus dans la collection `avis` : extraitAvis()
+// fait échouer le build si l'extrait n'est pas recopié mot pour mot. Ne jamais
+// remplacer par des témoignages rédigés : un avis invérifiable = pratique
+// commerciale trompeuse (art. L121-2 Code conso).
 const testimonials = [
-  {
-    name: 'Amine B.',
-    pack: 'Pack 55',
-    texte: 'Ces microbilles sont vraiment efficaces dans ma carafe, on ne sent plus du tout l\'odeur chlorée, de plus l\'eau est beaucoup plus douce.',
-  },
-  {
-    name: 'Corine M.',
-    pack: 'Pack 100',
-    texte: 'J\'intègre ces perles céramiques dans ma bouilloire ainsi que dans ma machine à café : adieu le tartre et fini les produits anti-calcaire chimiques.',
-  },
-  {
-    name: 'Patrick D.',
-    pack: 'Pack 100',
-    texte: 'Ces perles correspondent exactement à ce qui était décrit. Je constate une véritable amélioration de la qualité de l\'eau dans ma carafe.',
-  },
+  { ...extraitAvis('avis-pack-55-perles-001', 'ces microbilles sont vraiment efficaces dans ma carafe, on ne sent plus du tout l’odeur chlorée de plus l’eau est beaucoup plus douce'), pack: 'Pack 55' },
+  { ...extraitAvis('avis-pack-100-perles-004', 'J’intègre ces perles céramiques dans ma bouilloire ainsi que dans ma machine à café : adieu le tartre et fini les produits anti-calcaire chimiques.'), pack: 'Pack 100' },
+  { ...extraitAvis('avis-pack-100-perles-001', 'Je constate une véritable amélioration de la qualité de l’eau dans ma carafe – c’est bluffant !'), pack: 'Pack 100' },
 ];
 
 // FAQ produit affichée sur l'accueil. Google exige que les réponses soient
@@ -133,8 +130,8 @@ const note = (n: number) => n.toString().replace('.', ',');
         L'eau du robinet, <em class="surligne">purifiée</em> naturellement.
       </h1>
       <p class="entree entree-3 text-gris text-lg leading-relaxed max-w-[34ch] mb-9">
-        Des perles d'argile EM® à déposer dans votre carafe ou votre gourde : moins de chlore,
-        une eau plus douce, moins de tartre. Sans filtre ni plastique.
+        Quelques perles d'argile EM® au fond de la carafe, 30 minutes d'attente, et le goût de
+        chlore s'atténue, selon le fabricant. Les packs d'eau, eux, restent au magasin.
       </p>
       {SITE.livraisonOfferteAvec && (
         <BandeauLivraison class="entree entree-4 mb-6 max-w-lg">
@@ -206,6 +203,36 @@ const note = (n: number) => n.toString().replace('.', ',');
   <Irritants />
 
   <!-- ══════════════════════════════════
+       NOTRE HISTOIRE — le guide après le problème (faits de /a-propos/)
+  ══════════════════════════════════ -->
+  <section class="py-20 lg:py-28 px-4 sm:px-6 bg-coquille" aria-labelledby="histoire-titre">
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-[1.1fr_1fr] gap-10 lg:gap-16 items-start">
+      <div>
+        <p class="text-sm text-olive mb-3">Notre histoire</p>
+        <h2 id="histoire-titre" class="font-display text-4xl lg:text-5xl text-foret mb-6 text-balance">De la bouteille à la carafe</h2>
+        <p class="text-gris text-lg leading-relaxed max-w-[56ch] mb-4">
+          En France, on jette des millions de bouteilles plastique pour éviter un goût de chlore.
+          Notre fondatrice a fait le chemin inverse : elle a d'abord renoncé aux bouteilles, puis
+          trouvé de quoi rendre l'eau du robinet agréable à boire.
+        </p>
+        <p class="text-gris text-lg leading-relaxed max-w-[56ch] mb-8">
+          La réponse s'est trouvée dans une carafe, avec une poignée de perles d'argile EM venues
+          du Japon. C'est elle que nous vendons aujourd'hui, avec le guide pour bien s'en servir.
+        </p>
+        <a href="/a-propos/" class="lien-souligne">Lire notre histoire</a>
+      </div>
+      <ol class="list-none p-0 m-0 border-t border-pierre">
+        {histoire.map(({ annee, texte }) => (
+          <li class="grid grid-cols-[4.5rem_1fr] gap-3 py-5 border-b border-pierre">
+            <span class="font-display text-2xl text-olive leading-none pt-0.5">{annee}</span>
+            <p class="text-encre leading-relaxed">{texte}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
        MOMENTS — tuiles photo vers les pages de contenu
   ══════════════════════════════════ -->
   <section class="py-20 lg:py-28 px-4 sm:px-6" aria-labelledby="moments-titre">
@@ -248,11 +275,10 @@ const note = (n: number) => n.toString().replace('.', ',');
       <div>
         <h2 id="how-it-works" class="font-display text-4xl lg:text-5xl text-foret mb-4">Comment ça marche ?</h2>
         <p class="text-gris leading-relaxed mb-8 max-w-[60ch]">
-          Les Perles de Céramique EM® sont fabriquées à partir d'argile naturelle enrichie en
-          Micro-organismes Efficaces (EM®). Ces micro-organismes bénéfiques améliorent la qualité
-          de l'eau en réduisant le chlore, en adoucissant le goût et en limitant le tartre.
-          Durée d'efficacité : 3 à 6 mois selon l'usage, puis on régénère les perles en les
-          faisant bouillir 10 à 15 minutes. Durée de vie : plus de 10 ans selon le fabricant.
+          Les Perles de Céramique EM® sont faites d'argile cuite avec des Micro-organismes
+          Efficaces (EM®), selon le procédé mis au point au Japon par le Pr Teruo Higa. Le fabricant
+          leur attribue trois effets sur l'eau du robinet : moins de goût de chlore, un goût plus
+          rond, moins de tartre. Le geste tient en trois étapes.
         </p>
         <ol class="list-none p-0 m-0 border-t border-pierre">
           {steps.map(({ num, titre, texte }) => (
@@ -265,7 +291,8 @@ const note = (n: number) => n.toString().replace('.', ',');
             </li>
           ))}
         </ol>
-        <div class="flex flex-wrap gap-x-8 gap-y-3 mt-8">
+        <div class="flex flex-wrap items-center gap-x-8 gap-y-4 mt-8">
+          <a href="/perles-ceramique-em/" class="bouton bouton-plein">Choisir mes perles, dès {prixDEntree()}</a>
           <a href="/comment-ca-marche/" class="lien-souligne">Le fonctionnement en détail</a>
           <a href="/utilisations/" class="lien-souligne">Les 16 utilisations</a>
         </div>
@@ -287,11 +314,11 @@ const note = (n: number) => n.toString().replace('.', ',');
         </p>
       </div>
       <div class="grid md:grid-cols-3 gap-10 md:gap-8">
-        {testimonials.map(({ name, pack, texte }) => (
+        {testimonials.map(({ auteur, pack, texte }) => (
           <figure class="border-t-2 border-anis pt-6">
             <blockquote class="font-display text-[1.35rem] leading-snug text-encre">« {texte} »</blockquote>
             <figcaption class="mt-5 text-sm text-gris">
-              <span class="font-semibold text-encre">{name}</span>, {pack}
+              <span class="font-semibold text-encre">{auteur}</span>, {pack}
             </figcaption>
           </figure>
         ))}
@@ -378,12 +405,16 @@ const note = (n: number) => n.toString().replace('.', ',');
   <section class="py-20 lg:py-28 px-4 bg-anis text-encre">
     <div class="max-w-3xl mx-auto text-center">
       <h2 class="font-display text-4xl lg:text-5xl mb-6 leading-tight text-foret">
-        Purifiez votre eau naturellement, et jetez moins de plastique
+        Une carafe sur la table, plus un pack d'eau dans le coffre
       </h2>
-      <p class="text-encre leading-relaxed mb-10 text-lg max-w-[60ch] mx-auto">
+      <p class="text-encre leading-relaxed mb-4 text-lg max-w-[60ch] mx-auto">
         Un foyer qui passe aux perles cesse d'acheter de l'eau en bouteille :
         moins de plastique jeté, moins de packs à porter, et une eau du robinet
         enfin agréable à boire. C'est exactement pour ça que nous existons.
+      </p>
+      <p class="text-encre/80 leading-relaxed mb-10 max-w-[60ch] mx-auto">
+        Vous avez 30 jours pour essayer chez vous : si les perles ne vous conviennent pas,
+        nous vous remboursons.
       </p>
       <div class="flex flex-col sm:flex-row gap-3 justify-center">
         <a href="/perles-ceramique-em/" class="bouton bouton-plein">

@@ -1,0 +1,44 @@
+---
+/**
+ * Encart produit au milieu d'un article du blog : le lecteur qui vient de
+ * comprendre le geste trouve le pack sans attendre la fin de la page.
+ * Prix, note et livraison viennent des données (jamais écrits à la main).
+ */
+import { Image } from 'astro:assets';
+import type { Product } from '../data/products';
+import { getProductPhoto } from '../lib/productImages';
+import { fmtPrice } from '../lib/pricing';
+
+interface Props {
+  produit: Product;
+  accroche: string;
+}
+const { produit: p, accroche } = Astro.props;
+const photo = getProductPhoto(p.slug);
+const note = (n: number) => n.toString().replace('.', ',');
+---
+
+<aside class="my-2 rounded-md border border-ligne bg-coquille p-4 sm:p-5" aria-label={`Essayer chez vous : ${p.shortName}`}>
+  <div class="grid grid-cols-[5.5rem_1fr] sm:grid-cols-[7rem_1fr] gap-4 sm:gap-5 items-center">
+    <a href={`/perles-ceramique-em/${p.slug}/`} class="block aspect-square bg-white rounded border border-ligne overflow-hidden" tabindex="-1" aria-hidden="true">
+      {photo && (
+        <Image {...photo} width={224} height={224} widths={[112, 224]} sizes="112px" class="w-full h-full object-contain p-2" />
+      )}
+    </a>
+    <div>
+      {/* Des <span> et non des <p> : `.article-corps p + p` espacerait les lignes. */}
+      <span class="block text-xs text-olive mb-1">Essayer chez vous</span>
+      <span class="block font-display text-xl text-encre leading-tight">{p.shortName}</span>
+      <span class="block text-sm text-gris leading-snug mt-1">{accroche}</span>
+      <span class="block text-sm text-encre mt-2">
+        <strong class="tabular-nums">{fmtPrice(p.priceCurrent)} €</strong>
+        {p.livraisonOfferte && <span class="text-foret font-semibold"> · livraison offerte</span>}
+        {p.rating && <span class="text-gris whitespace-nowrap"> · <span class="etoiles" aria-hidden="true">★</span> {note(p.rating)}/5</span>}
+      </span>
+    </div>
+  </div>
+  <div class="mt-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+    <a href={`/perles-ceramique-em/${p.slug}/`} class="bouton bouton-plein justify-center">Voir le {p.shortName}</a>
+    <p class="text-xs text-gris">Satisfait ou remboursé 30 jours</p>
+  </div>
+</aside>

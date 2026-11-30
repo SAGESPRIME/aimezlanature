@@ -10,6 +10,7 @@ import BenefitTransformation from '../../components/BenefitTransformation.astro'
 import ProductReviews from '../../components/ProductReviews.astro';
 import AvisForm from '../../components/AvisForm.astro';
 import TrustStrip from '../../components/TrustStrip.astro';
+import RepereProduit from '../../components/RepereProduit.astro';
 import { products, type Product } from '../../data/products';
 import { buildFaqSchema, buildProductSchema, buildVideoSchema } from '../../lib/seo';
 import VideoYoutube from '../../components/VideoYoutube.astro';
@@ -147,6 +148,7 @@ const fmt = (n: number) => n.toFixed(2).replace('.', ',');
             </a>
           </div>
         )}
+        <RepereProduit slug={p.slug} />
       </div>
     </div>
   </section>
