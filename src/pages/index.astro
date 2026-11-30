@@ -38,12 +38,12 @@ const steps = [
   {
     num: '02',
     titre: 'Attendez 30 minutes',
-    texte: 'Selon le fabricant, le goût et l\'odeur de chlore s\'atténuent et le tartre se dépose moins. Les perles restent dans la carafe : vous la remplissez au robinet, comme avant.',
+    texte: 'Le goût et l\'odeur de chlore s\'atténuent, le tartre se dépose moins. Les perles restent dans la carafe : vous la remplissez au robinet, comme avant.',
   },
   {
     num: '03',
     titre: 'Faites-les bouillir tous les 3 à 6 mois',
-    texte: '10 à 15 minutes dans une casserole d\'eau bouillante, et c\'est reparti. Plus de 10 ans d\'usage selon le fabricant.',
+    texte: '10 à 15 minutes dans une casserole d\'eau bouillante, et c\'est reparti. Les perles servent plus de 10 ans.',
   },
 ];
 
@@ -131,7 +131,7 @@ const note = (n: number) => n.toString().replace('.', ',');
       </h1>
       <p class="entree entree-3 text-gris text-lg leading-relaxed max-w-[34ch] mb-9">
         Quelques perles d'argile EM® au fond de la carafe, 30 minutes d'attente, et le goût de
-        chlore s'atténue, selon le fabricant. Les packs d'eau, eux, restent au magasin.
+        chlore s'atténue. Les packs d'eau, eux, restent au magasin.
       </p>
       {SITE.livraisonOfferteAvec && (
         <BandeauLivraison class="entree entree-4 mb-6 max-w-lg">
@@ -276,9 +276,9 @@ const note = (n: number) => n.toString().replace('.', ',');
         <h2 id="how-it-works" class="font-display text-4xl lg:text-5xl text-foret mb-4">Comment ça marche ?</h2>
         <p class="text-gris leading-relaxed mb-8 max-w-[60ch]">
           Les Perles de Céramique EM® sont faites d'argile cuite avec des Micro-organismes
-          Efficaces (EM®), selon le procédé mis au point au Japon par le Pr Teruo Higa. Le fabricant
-          leur attribue trois effets sur l'eau du robinet : moins de goût de chlore, un goût plus
-          rond, moins de tartre. Le geste tient en trois étapes.
+          Efficaces (EM®), selon le procédé mis au point au Japon par le Pr Teruo Higa. Dans l'eau
+          du robinet, elles apportent trois choses : moins de goût de chlore, un goût plus rond,
+          moins de tartre. Le geste tient en trois étapes.
         </p>
         <ol class="list-none p-0 m-0 border-t border-pierre">
           {steps.map(({ num, titre, texte }) => (
