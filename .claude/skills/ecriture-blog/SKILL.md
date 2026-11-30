@@ -100,7 +100,10 @@ le client est le héros (problème → geste → réussite), Aimez la Nature est
 Une scène concrète vaut mieux qu'un adjectif (« la carafe sur la table », « les packs
 restent au magasin »). Preuve sociale : uniquement des extraits d'avis réels passés par
 `extraitAvis()` (src/data/reviews.ts), qui fait échouer le build si l'extrait n'est pas
-mot pour mot. Levée du risque : la garantie 30 jours (CGV art. 6), rien d'autre. Jamais de
+mot pour mot. Pas de « selon le fabricant » dans les textes de vente (demande du marchand, 30/11) :
+l'effet sur le goût, le chlore et le tartre se dit à la voix du vendeur (« le goût de
+chlore s'atténue »), sans le renforcer. Les articles du blog, eux, citent leur source.
+Levée du risque : la garantie 30 jours (CGV art. 6), rien d'autre. Jamais de
 fausse urgence, de fausse rareté ni de chiffre sans source.
 
 ## Être cité par les moteurs IA (GEO)
