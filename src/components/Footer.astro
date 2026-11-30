@@ -11,6 +11,7 @@
  * (classes `lien-pied` / `[data-reveal]`), compatibles CSP `style-src 'self'`.
  */
 import { SITE, products } from '../data/products';
+import { creditsAffiches } from '../data/photosSite';
 
 // Noms courts saisis dans le Studio (jamais recopiés ici : un renommage
 // dans le Studio doit se voir partout).
@@ -28,8 +29,11 @@ const aide = [
   { href: '/revendeurs/', label: 'Devenir revendeur' },
   { href: '/mentions-legales/', label: 'Mentions légales' },
   { href: '/cgv/', label: 'CGV' },
-  { href: '/mentions-legales/#credits-photos', label: 'Crédits photos' },
 ];
+// Lien « Crédits photos » seulement s'il reste une photo à créditer (licence libre
+// CC BY, ou crédit saisi dans le Studio) : sinon la section n'existe pas.
+const { libres, studio } = creditsAffiches();
+if (libres.length + studio.length > 0) aide.push({ href: '/mentions-legales/#credits-photos', label: 'Crédits photos' });
 
 const colonnes = [
   { titre: 'Nos produits', liens: produits },
