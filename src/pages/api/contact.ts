@@ -1,5 +1,7 @@
 import type { APIRoute } from 'astro';
-import { CHAMP_PIEGE, CHAMP_HORODATAGE, envoiTropRapide } from '../../lib/antispam';
+import { CHAMP_PIEGE, CHAMP_JETON } from '../../lib/antispam';
+import { verifierJetonFormulaire, secretUtilisable } from '../../data/jeton-formulaire.mjs';
+import { signauxSpam } from '../../data/spam-contact.mjs';
 import { verifierLimite, PLAFONDS } from '../../lib/rateLimit';
 import { envoyerEmail, echapperHtml, EMAIL_MARCHAND } from '../../lib/email';
 
@@ -10,8 +12,14 @@ export const prerender = false;
  * l'adresse du client en « Répondre à » : le marchand répond depuis sa boîte.
  * Formulaire HTML natif (fonctionne sans JavaScript : redirection 303), amélioré
  * par public/js/contact.js (envoi sans rechargement, réponse JSON).
- * Protections : piège + délai (lib/antispam), limite de débit, contrôle
- * d'origine d'Astro, champs bornés, rien n'est stocké.
+ * Protections :
+ *   - robots : champ piège, jeton signé demandé par le script de la page
+ *     (src/data/jeton-formulaire.mjs, âge minimal 3 s), limites de débit
+ *     (5 par minute, 10 par jour et par IP), contrôle d'origine d'Astro ;
+ *   - contenu : signaux de spam (src/data/spam-contact.mjs) → le message part
+ *     quand même, sujet préfixé « [Spam probable] » (jamais de perte silencieuse).
+ * Journal sans donnée personnelle : « [contact] bloqué : <raison> ».
+ * Champs bornés, rien n'est stocké.
  */
 export const SUJETS: Record<string, string> = {
   produit: 'Question sur nos produits',
@@ -19,7 +27,9 @@ export const SUJETS: Record<string, string> = {
   revendeur: 'Professionnels et revendeurs',
   autre: 'Autre demande',
 };
-const LIMITES: Record<string, number> = { nom: 80, email: 120, sujet: 20, commande: 30, message: 3000 };
+const LIMITES: Record<string, number> = { nom: 80, email: 120, sujet: 20, commande: 30, message: 3000, [CHAMP_JETON]: 400 };
+const MAX_PAR_JOUR = 10;
+let avertiSansSecret = false;
 
 function lire(form: FormData, nom: string): string {
   const brut = form.get(nom);
@@ -47,8 +57,13 @@ export const POST: APIRoute = async ({ request }) => {
       ? new Response(JSON.stringify({ error: message }), { status, headers: { 'Content-Type': 'application/json' } })
       : pageErreur(message, status);
 
+  const bloque = (raison: string) => console.info(`[contact] bloqué : ${raison}`);
   const limite = verifierLimite(request, 'contact', PLAFONDS.formulaire.max, PLAFONDS.formulaire.fenetreS);
-  if (!limite.autorise) return echec('Trop de messages envoyés. Merci de réessayer dans un instant.', 429);
+  const parJour = verifierLimite(request, 'contact-jour', MAX_PAR_JOUR, 24 * 3600);
+  if (!limite.autorise || !parJour.autorise) {
+    bloque('plafond');
+    return echec('Trop de messages envoyés. Merci de réessayer plus tard.', 429);
+  }
 
   let form: FormData;
   try {
@@ -57,8 +72,23 @@ export const POST: APIRoute = async ({ request }) => {
     return echec('Formulaire illisible.', 400);
   }
   // Robot : on fait comme si tout allait bien, sans rien envoyer.
-  if (lire(form, CHAMP_PIEGE)) return reussite();
-  if (envoiTropRapide(lire(form, CHAMP_HORODATAGE))) return echec('Formulaire envoyé trop vite. Merci de réessayer.', 400);
+  if (lire(form, CHAMP_PIEGE)) {
+    bloque('piège');
+    return reussite();
+  }
+  const secret = process.env.PRO_SECRET ?? '';
+  if (secretUtilisable(secret)) {
+    const jeton = verifierJetonFormulaire(lire(form, CHAMP_JETON), secret);
+    if (jeton !== 'ok') {
+      bloque(jeton === 'absent' ? 'sans-jeton' : jeton);
+      if (jeton === 'trop-rapide') return echec('Formulaire envoyé trop vite. Merci de réessayer dans quelques secondes.', 400);
+      if (jeton === 'expire') return echec('La page est ouverte depuis longtemps : rechargez-la puis renvoyez votre message.', 400);
+      return echec("Votre navigateur n'a pas pu valider le formulaire (JavaScript désactivé ?).", 400);
+    }
+  } else if (!avertiSansSecret) {
+    avertiSansSecret = true;
+    console.warn('[contact] PRO_SECRET absent : jeton anti-robot non vérifié.');
+  }
 
   const d = {
     nom: lire(form, 'nom'),
@@ -71,7 +101,10 @@ export const POST: APIRoute = async ({ request }) => {
   if (!/^[^@\s]+@[^@\s.]+\.[^@\s]+$/.test(d.email)) return echec('Adresse email invalide.', 400);
   if (d.message.length < 10) return echec('Votre message est un peu court : pouvez-vous préciser votre demande ?', 400);
 
+  const signaux = signauxSpam(d);
+  if (signaux.length > 0) console.info(`[contact] envoyé (spam probable : ${signaux.join(', ')})`);
   const lignes: [string, string][] = [
+    ...(signaux.length > 0 ? ([['Spam probable', signaux.join(', ')]] as [string, string][]) : []),
     ['Nom', d.nom],
     ['Email', d.email],
     ['Sujet', d.sujet],
@@ -81,7 +114,7 @@ export const POST: APIRoute = async ({ request }) => {
   const envoi = await envoyerEmail({
     to: EMAIL_MARCHAND,
     replyTo: d.email,
-    subject: `Contact site — ${d.sujet} — ${d.nom}`.replace(/[\r\n\t]+/g, ' '),
+    subject: `${signaux.length > 0 ? '[Spam probable] ' : ''}Contact site — ${d.sujet} — ${d.nom}`.replace(/[\r\n\t]+/g, ' '),
     text: lignes.map(([k, v]) => `${k} : ${v}`).join('\n') + '\n\nRépondez directement à cet email : la réponse part au client.',
     html: `<h2>Nouveau message depuis le site</h2><table cellpadding="6">${lignes
       .map(([k, v]) => `<tr><td valign="top"><strong>${echapperHtml(k)}</strong></td><td>${echapperHtml(v).replace(/\n/g, '<br>')}</td></tr>`)

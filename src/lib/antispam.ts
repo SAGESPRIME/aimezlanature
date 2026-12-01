@@ -20,6 +20,9 @@
  */
 export const CHAMP_PIEGE = 'site_web';
 
+/** Jeton signé du formulaire de contact (src/data/jeton-formulaire.mjs). */
+export const CHAMP_JETON = 'jeton';
+
 /** Horodatage d'ouverture du formulaire, posé par le script d'amélioration progressive. */
 export const CHAMP_HORODATAGE = 'ouvert_a';
 
