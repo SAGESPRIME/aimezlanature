@@ -240,7 +240,13 @@ export function buildItemListSchema(products: Product[]) {
 }
 
 /** VideoObject (vidéo YouTube intégrée en façade). */
+/** Date et heure ISO 8601 avec fuseau, exigées par Google pour uploadDate. */
+export const DATE_HEURE_FUSEAU = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/;
+
 export function buildVideoSchema(v: { id: string; titre: string; description: string; datePublication: string; miniatureUrl: string }) {
+  if (!DATE_HEURE_FUSEAU.test(v.datePublication)) {
+    throw new Error(`Vidéo ${v.id} : datePublication « ${v.datePublication} » sans heure ni fuseau (ex. 2022-09-26T12:00:00+02:00).`);
+  }
   return {
     '@context': 'https://schema.org',
     '@type': 'VideoObject',

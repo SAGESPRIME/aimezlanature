@@ -18,6 +18,8 @@ export const VIDEO_CARAFE: Video = {
   titre: 'Utiliser les perles de céramique EM dans une carafe d’eau',
   description:
     'Démonstration en vidéo par Aimez la Nature : l’utilisation des perles de céramique EM dans une carafe d’eau du robinet.',
-  datePublication: '2022-09-26',
+  // Date de mise en ligne relevée sur YouTube ; l'heure exacte n'est pas publiée,
+  // fixée à midi heure de Paris. Google exige date + heure + fuseau (uploadDate).
+  datePublication: '2022-09-26T12:00:00+02:00',
   miniature: miniatureCarafe,
 };
