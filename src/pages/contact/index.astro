@@ -56,7 +56,8 @@ const metaDescription =
         </div>
         <div>
           <label class={etiquette} for="c-message">Message</label>
-          <textarea id="c-message" name="message" required minlength="10" maxlength="3000" rows="6" class={champ} placeholder="Votre question, en quelques lignes."></textarea>
+          <textarea id="c-message" name="message" required minlength="10" maxlength="3000" rows="6" aria-describedby="c-message-aide" class={champ} placeholder="Votre question, en quelques lignes."></textarea>
+          <p id="c-message-aide" class="mt-1 text-xs text-gris">Les liens ne sont pas acceptés dans le message.</p>
         </div>
 
         {/* Champ piège anti-robot : invisible et hors du parcours clavier. */}

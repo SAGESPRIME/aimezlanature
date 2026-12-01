@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { CHAMP_PIEGE, CHAMP_JETON } from '../../lib/antispam';
 import { verifierJetonFormulaire, secretUtilisable } from '../../data/jeton-formulaire.mjs';
-import { signauxSpam } from '../../data/spam-contact.mjs';
+import { signauxSpam, refusContenu } from '../../data/spam-contact.mjs';
 import { verifierLimite, PLAFONDS } from '../../lib/rateLimit';
 import { envoyerEmail, echapperHtml, EMAIL_MARCHAND } from '../../lib/email';
 
@@ -16,8 +16,9 @@ export const prerender = false;
  *   - robots : champ piège, jeton signé demandé par le script de la page
  *     (src/data/jeton-formulaire.mjs, âge minimal 3 s), limites de débit
  *     (5 par minute, 10 par jour et par IP), contrôle d'origine d'Astro ;
- *   - contenu : signaux de spam (src/data/spam-contact.mjs) → le message part
- *     quand même, sujet préfixé « [Spam probable] » (jamais de perte silencieuse).
+ *   - contenu (src/data/spam-contact.mjs) : refus VISIBLE d'un lien (sauf « Ma
+ *     commande ») et du nom recopié dans « N° de commande » ; autres signaux →
+ *     le message part, sujet préfixé « [Spam probable] » (jamais de perte silencieuse).
  * Journal sans donnée personnelle : « [contact] bloqué : <raison> ».
  * Champs bornés, rien n'est stocké.
  */
@@ -90,16 +91,24 @@ export const POST: APIRoute = async ({ request }) => {
     console.warn('[contact] PRO_SECRET absent : jeton anti-robot non vérifié.');
   }
 
+  const cleSujet = SUJETS[lire(form, 'sujet')] ? lire(form, 'sujet') : 'autre';
   const d = {
     nom: lire(form, 'nom'),
     email: lire(form, 'email'),
-    sujet: SUJETS[lire(form, 'sujet')] ?? SUJETS.autre,
+    sujet: SUJETS[cleSujet],
     commande: lire(form, 'commande'),
     message: lire(form, 'message'),
   };
   if (!d.nom || !d.email || !d.message) return echec('Merci de remplir votre nom, votre email et votre message.', 400);
   if (!/^[^@\s]+@[^@\s.]+\.[^@\s]+$/.test(d.email)) return echec('Adresse email invalide.', 400);
   if (d.message.length < 10) return echec('Votre message est un peu court : pouvez-vous préciser votre demande ?', 400);
+  const refus = refusContenu({ ...d, sujet: cleSujet });
+  if (refus) {
+    bloque(refus);
+    return refus === 'lien'
+      ? echec('Pour votre sécurité, les liens ne sont pas acceptés dans ce formulaire : retirez-le de votre message.', 400)
+      : echec('Le numéro de commande reprend votre nom : laissez-le vide ou indiquez le numéro ALN-… de votre email de confirmation.', 400);
+  }
 
   const signaux = signauxSpam(d);
   if (signaux.length > 0) console.info(`[contact] envoyé (spam probable : ${signaux.join(', ')})`);

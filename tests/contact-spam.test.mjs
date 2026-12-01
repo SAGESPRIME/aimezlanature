@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { signerJetonFormulaire, verifierJetonFormulaire, AGE_MINIMUM_MS, DUREE_JETON_MS } from '../src/data/jeton-formulaire.mjs';
 import { signerJeton } from '../src/data/jeton-pro.mjs';
-import { signauxSpam } from '../src/data/spam-contact.mjs';
+import { signauxSpam, refusContenu } from '../src/data/spam-contact.mjs';
 
 const SECRET = 'x'.repeat(48);
 const T0 = 1_800_000_000_000;
@@ -37,7 +37,25 @@ test('contenu : messages de clients ordinaires, aucun signal', () => {
   for (const message of [
     'Bonjour, combien de perles faut-il pour une carafe de 2 litres ? Merci',
     'Ma commande ALN-MZGA0HME n’est pas encore arrivée, pouvez-vous vérifier ?',
-    'Je vous envoie la photo du colis : https://photos.example/colis (merci de me répondre)',
     'Hello, I live in Belgium. Je voudrais commander deux packs, merci !',
   ]) assert.deepEqual(signauxSpam({ nom: 'Marie Dupont', message }), [], message);
+});
+
+// Spams reçus le 01/12/2026 (relevés par le marchand), réduits à leur forme.
+test('refus visible : un lien hors « Ma commande », le nom recopié dans N° de commande', () => {
+  const base = { nom: 'Jeffer Ogera', commande: '', sujet: 'produit' };
+  assert.equal(refusContenu({ ...base, message: 'Pack 55 ou pack 100 ? Voir https://je-partage.online/x' }), 'lien');
+  assert.equal(refusContenu({ ...base, sujet: 'revendeur', message: 'More traffic for your shop: u.to/abc or www.vantovo.example' }), 'lien');
+  assert.equal(refusContenu({ ...base, message: 'Gagnez 50 000 $ : telegra.ph/gain-rapide' }), 'lien');
+  assert.equal(refusContenu({ ...base, message: 'Mon email est marie@gmail.com, merci de me répondre.' }), null);
+  assert.equal(refusContenu({ ...base, message: 'J’en mets 15 par litre, soit 2,5 L/jour environ.' }), null);
+  assert.equal(refusContenu({ nom: 'CharlesNaw', commande: 'CharlesNaw', sujet: 'autre', message: 'Earn 50 000 000 $ per month' }), 'commande-nom');
+  assert.equal(refusContenu({ nom: 'RobertFaugs', commande: 'robertfaugs ', sujet: 'produit', message: 'Faint yw pris y cynnyrch?' }), 'commande-nom');
+});
+test('refus visible : un vrai client passe, y compris un lien pour « Ma commande »', () => {
+  assert.equal(refusContenu({ nom: 'Marie Dupont', commande: '', sujet: 'produit', message: 'Bonjour, combien de perles pour 2 litres ?' }), null);
+  const colis = { nom: 'Marie Dupont', commande: 'ALN-MZGA0HME', sujet: 'commande', message: 'Photo du colis abîmé : https://photos.example/colis' };
+  assert.equal(refusContenu(colis), null);
+  assert.deepEqual(signauxSpam(colis), []);
+  assert.deepEqual(signauxSpam({ ...colis, commande: '' }), ['lien']);
 });
