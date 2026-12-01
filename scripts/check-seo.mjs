@@ -12,7 +12,7 @@
  *   - meta description présente, unique, entre metaDescriptionMin et Max ;
  *   - exactement un h1 ;
  *   - canonical absolu, sur le domaine du site, égal à l'URL de la page ;
- *   - tout le JSON-LD se lit (JSON valide) ;
+ *   - tout le JSON-LD se lit (JSON valide) ; uploadDate (vidéos) avec heure et fuseau ;
  *   - aucune image sans attribut alt ;
  *   - aucun lien interne cassé (la cible existe dans le build ou est une
  *     redirection déclarée) ;
@@ -67,6 +67,12 @@ for (const [url, p] of indexables) {
   if (p.h1.length !== 1) err(`${url} : ${p.h1.length} h1 (exactement 1 attendu)`);
   if (p.canonical !== SITE + url) err(`${url} : canonical « ${p.canonical} » au lieu de « ${SITE + url} »`);
   if (!p.jsonLdValide) err(`${url} : JSON-LD illisible`);
+  // Google (données structurées Vidéo) : uploadDate = date + heure + fuseau.
+  for (const d of p.datesVideo ?? []) {
+    if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/.test(d)) {
+      err(`${url} : uploadDate « ${d} » sans heure ni fuseau horaire (ex. 2022-09-26T12:00:00+02:00)`);
+    }
+  }
   const sansAlt = p.images.filter((/** @type {{alt: string|null}} */ i) => i.alt === null).length;
   if (sansAlt) err(`${url} : ${sansAlt} image(s) sans attribut alt`);
 }

@@ -49,6 +49,15 @@ function typesJsonLd(n, acc) {
   }
 }
 
+/** Valeurs d'une propriété (ex. uploadDate) partout dans un JSON-LD. */
+function valeursJsonLd(n, cle, acc) {
+  if (Array.isArray(n)) n.forEach((x) => valeursJsonLd(x, cle, acc));
+  else if (n && typeof n === 'object') {
+    if (cle in n) acc.push(String(n[cle]));
+    Object.values(n).forEach((v) => valeursJsonLd(v, cle, acc));
+  }
+}
+
 export async function extraire(racine = RACINE) {
   /** @type {Record<string, any>} */
   const pages = {};
@@ -56,9 +65,12 @@ export async function extraire(racine = RACINE) {
     const doc = parse(await readFile(f, 'utf8'));
     const types = new Set();
     let jsonLdValide = true;
+    /** @type {string[]} */ const datesVideo = [];
     for (const s of doc.querySelectorAll('script[type="application/ld+json"]')) {
       try {
-        typesJsonLd(JSON.parse(s.textContent), types);
+        const donnees = JSON.parse(s.textContent);
+        typesJsonLd(donnees, types);
+        valeursJsonLd(donnees, 'uploadDate', datesVideo);
       } catch {
         jsonLdValide = false;
       }
@@ -86,6 +98,7 @@ export async function extraire(racine = RACINE) {
       titres: doc.querySelectorAll('h2, h3').map((h) => `${h.tagName.toLowerCase()} ${net(h.textContent)}`),
       jsonLd: [...types].sort(),
       jsonLdValide,
+      datesVideo,
       liensInternes: liens,
       mots: texte ? texte.split(' ').length : 0,
       images: doc.querySelectorAll('img').map((i) => ({ alt: i.getAttribute('alt') ?? null })),
