@@ -20,19 +20,17 @@
 export const ID_ADS = 'AW-17799798810';
 
 /**
- * Étiquette de l'action de conversion « Achat ».
+ * Étiquette de l'action de conversion « Achat - site Astro (Stripe) ».
  *
- * ⚠️ VIDE POUR L'INSTANT, et c'est volontaire : elle se récupère dans Google Ads
- * → Objectifs → Conversions → l'action « Achat » → « Configurer avec une balise ».
- * Elle ressemble à `AbC-D_efGhIjK`.
+ * Créée le 2026-12-02 dans Google Ads (compte 738-835-1052) : action
+ * principale de l'objectif Achats, valeur dynamique envoyée par
+ * `public/js/commande.js` (montant calculé par le serveur, `transaction_id` =
+ * session Stripe). Elle remplace l'action « Achat » (chargement de /shop) et
+ * celle du plugin WooCommerce, passées en secondaires.
  *
- * Tant qu'elle est vide, le tag de base fonctionne (audiences de remarketing,
- * pages vues) et l'événement d'achat n'est simplement pas envoyé — rien ne
- * casse. Même parti pris que la grille de remises revendeur : la page est
- * livrable sans la donnée, et le jour où le marchand la fournit il n'y a qu'une
- * ligne à changer ici.
+ * Vider cette valeur coupe l'envoi de l'événement d'achat sans rien casser.
  */
-export const ETIQUETTE_ACHAT = '';
+export const ETIQUETTE_ACHAT = 'LUWSCIjK18MdEJrAzadC';
 
 /** Vrai quand le suivi d'achat est réellement configuré. */
 export const suiviAchatActif = (): boolean => ETIQUETTE_ACHAT.trim().length > 0;
