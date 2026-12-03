@@ -20,12 +20,13 @@
  * lieu de le pousser. Un bandeau dans le flux normal ferait remonter le CLS que
  * l'on vient de ramener à 0,00.
  */
-import { ID_ADS } from '../data/tracking';
+import { ID_ADS, ID_GA4 } from '../data/tracking';
 ---
 
 <div
   data-bandeau-cookies
   data-id-ads={ID_ADS}
+  data-id-ga={ID_GA4}
   hidden
   role="dialog"
   aria-modal="false"
@@ -35,12 +36,13 @@ import { ID_ADS } from '../data/tracking';
 >
   <div class="max-w-6xl mx-auto px-4 py-4 sm:py-5">
     <h2 id="titre-cookies" class="font-display text-lg text-foret mb-1">
-      Mesurer l'efficacité de nos publicités
+      Mesurer nos publicités et notre audience
     </h2>
     <p id="texte-cookies" class="text-sm text-gris leading-relaxed mb-4">
-      Nous aimerions déposer des cookies de <strong>Google Ads</strong> pour savoir
-      quelles annonces vous ont amené jusqu'ici. C'est notre seul usage, et il n'a
-      rien d'indispensable : le site fonctionne à l'identique si vous refusez.{' '}
+      Nous aimerions déposer des cookies de{' '}<strong>Google Ads</strong> et de{' '}
+      <strong>Google Analytics</strong> pour savoir quelles annonces vous ont amené
+      jusqu'ici et quelles pages sont lues. Rien d'indispensable : le site
+      fonctionne à l'identique si vous refusez.{' '}
       <a href="/mentions-legales/#cookies" class="underline hover:text-foret">
         Détail des cookies et de leur durée
       </a>.
