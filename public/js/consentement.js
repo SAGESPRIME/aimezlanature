@@ -29,6 +29,7 @@
   // Renseignés par le bandeau via des attributs de données : le HTML est généré
   // par Astro depuis src/data/tracking.ts, ce fichier ne duplique aucune valeur.
   var idAds = null;
+  var idGa = null;
 
   /* ── Stockage du choix ───────────────────────────────────────────────────── */
 
@@ -119,8 +120,9 @@
     });
 
     noms.forEach(function (nom) {
-      // Cookies de mesure Google : `_gcl_*` (clics Ads) et `_gac_*` (campagnes).
-      if (!/^_gcl|^_gac/.test(nom)) return;
+      // Cookies de mesure Google : `_gcl_*` (clics Ads), `_gac_*` (campagnes),
+      // `_ga` et `_ga_*` (Google Analytics 4).
+      if (!/^_gcl|^_gac|^_ga$|^_ga_/.test(nom)) return;
       domaines.forEach(function (d) {
         document.cookie = nom + '=; Max-Age=0; path=/' + d;
       });
@@ -132,16 +134,18 @@
   var chargementLance = false;
 
   function chargerGoogle() {
-    if (chargementLance || !idAds) return;
+    if (chargementLance || (!idAds && !idGa)) return;
     chargementLance = true;
 
+    // Un seul gtag.js pour Google Ads et Google Analytics 4.
     var s = document.createElement('script');
     s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(idAds);
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(idAds || idGa);
     document.head.appendChild(s);
 
     gtag('js', new Date());
-    gtag('config', idAds);
+    if (idAds) gtag('config', idAds);
+    if (idGa) gtag('config', idGa);
 
     // Signale aux autres scripts (commande.js) que la mesure est autorisée.
     // Drapeau ET événement : commande.js peut s'exécuter avant ce moment (il
@@ -192,7 +196,10 @@
 
   function demarrer() {
     bandeau = document.querySelector('[data-bandeau-cookies]');
-    if (bandeau) idAds = bandeau.getAttribute('data-id-ads') || null;
+    if (bandeau) {
+      idAds = bandeau.getAttribute('data-id-ads') || null;
+      idGa = bandeau.getAttribute('data-id-ga') || null;
+    }
 
     // Les défauts sont posés dans tous les cas : ils doivent précéder gtag.js,
     // y compris pour un visiteur qui avait déjà accepté lors d'une visite passée.

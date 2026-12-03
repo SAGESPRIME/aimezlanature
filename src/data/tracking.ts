@@ -20,6 +20,14 @@
 export const ID_ADS = 'AW-17799798810';
 
 /**
+ * Identifiant Google Analytics 4 (flux Web d'aimezlanature.fr), fourni par le
+ * marchand le 2026-12-03. Chargé par le même gtag.js que Google Ads, après
+ * acceptation du bandeau seulement (jamais en dur dans le <head> : CSP stricte
+ * sans script en ligne, et RGPD).
+ */
+export const ID_GA4 = 'G-ZQ60TV624C';
+
+/**
  * Étiquette de l'action de conversion « Achat - site Astro (Stripe) ».
  *
  * Créée le 2026-12-02 dans Google Ads (compte 738-835-1052) : action
