@@ -562,5 +562,25 @@
  {
   "source": "/produit/(.*)",
   "destination": "/perles-ceramique-em/"
+ },
+ {
+  "source": "/blog/page/(.*)",
+  "destination": "/blog/"
+ },
+ {
+  "source": "/home/",
+  "destination": "/"
+ },
+ {
+  "source": "/home",
+  "destination": "/"
+ },
+ {
+  "source": "/ebook-utilisations/",
+  "destination": "/utilisations/"
+ },
+ {
+  "source": "/ebook-utilisations",
+  "destination": "/utilisations/"
  }
 ]
