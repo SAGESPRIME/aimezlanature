@@ -3,7 +3,7 @@
  * Redirections permanentes des anciennes URLs (WordPress/WooCommerce/Shopify)
  * — lecture et correspondance.
  *
- * La liste elle-même est dans `redirections.json` (110 règles, chaque URL
+ * La liste elle-même est dans `redirections.json` (chaque URL
  * dans ses deux formes avec et sans slash final). Elle est lue à la fois par
  * `server.mjs` (qui redirige) et par `scripts/check-redirects.mjs` (qui
  * prouve que chaque règle fonctionne) : une seule liste, jamais de copie.
