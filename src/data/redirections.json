@@ -530,5 +530,37 @@
  {
   "source": "/wp-sitemap-(.*)",
   "destination": "/sitemap-index.xml"
+ },
+ {
+  "source": "/product/gourde-ecologique-avec-perles-de-ceramique-em-aimez-la-nature-cadeau-ecologique/",
+  "destination": "/perles-ceramique-em/gourde-ecologique/"
+ },
+ {
+  "source": "/product/gourde-ecologique-avec-perles-de-ceramique-em-aimez-la-nature-cadeau-ecologique",
+  "destination": "/perles-ceramique-em/gourde-ecologique/"
+ },
+ {
+  "source": "/product/perles-de-ceramique-em-pack-55-aimez-la-nature/",
+  "destination": "/perles-ceramique-em/pack-55-perles/"
+ },
+ {
+  "source": "/product/perles-de-ceramique-em-pack-55-aimez-la-nature",
+  "destination": "/perles-ceramique-em/pack-55-perles/"
+ },
+ {
+  "source": "/boutique/",
+  "destination": "/perles-ceramique-em/"
+ },
+ {
+  "source": "/boutique",
+  "destination": "/perles-ceramique-em/"
+ },
+ {
+  "source": "/product/(.*)",
+  "destination": "/perles-ceramique-em/"
+ },
+ {
+  "source": "/produit/(.*)",
+  "destination": "/perles-ceramique-em/"
  }
 ]
