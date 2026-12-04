@@ -1,4 +1,5 @@
 ---
+import { DATES_CODE } from '../../data/datesPages';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
 import EnTetePage from '../../components/EnTetePage.astro';
@@ -11,9 +12,10 @@ const etiquette = 'mb-1.5 block text-sm font-semibold text-encre';
 const metaTitle = 'Contact | Aimez la Nature';
 const metaDescription =
   'Contactez Aimez la Nature par email pour toute question sur nos Perles de Céramique EM® ou votre commande. Réponse sous 24 h ouvrées.';
+const modifieLe = DATES_CODE.contact;
 ---
 
-<BaseLayout title={metaTitle} description={metaDescription}>
+<BaseLayout modifieLe={modifieLe} title={metaTitle} description={metaDescription}>
   <!-- HERO -->
   <EnTetePage surTitre="Contact">
     <Fragment slot="titre">Une question ? Écrivez-nous</Fragment>

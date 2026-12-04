@@ -1,6 +1,7 @@
 ---
+import { DATES_CODE, plusRecente } from '../data/datesPages';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { faqPour } from '../data/faq';
+import { faqPour, dateFaq } from '../data/faq';
 import Faq from '../components/Faq.astro';
 import CtaPacks from '../components/CtaPacks.astro';
 import { buildFaqSchema } from '../lib/seo';
@@ -14,9 +15,10 @@ const metaDescription =
 const faqItems = faqPour('faq');
 
 const jsonLd = buildFaqSchema(faqItems);
+const modifieLe = plusRecente(DATES_CODE.faq, dateFaq('faq'));
 ---
 
-<BaseLayout title={metaTitle} description={metaDescription} jsonLd={jsonLd}>
+<BaseLayout modifieLe={modifieLe} title={metaTitle} description={metaDescription} jsonLd={jsonLd}>
   <!-- HERO -->
   <EnTetePage>
     <Fragment slot="titre">Questions fréquentes</Fragment>

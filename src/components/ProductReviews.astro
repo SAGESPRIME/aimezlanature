@@ -48,9 +48,19 @@ const dateFr = (iso: string | null) =>
 {reviews.length > 0 && (
   <section id="avis" class="py-16 px-4 bg-coquille" aria-labelledby="avis-produit-titre">
     <div class="max-w-4xl mx-auto">
-      <h2 id="avis-produit-titre" class="font-display text-3xl lg:text-4xl text-foret mb-8">
+      <h2 id="avis-produit-titre" class="font-display text-3xl lg:text-4xl text-foret mb-3">
         Ce qu'en disent nos clients
       </h2>
+      {/* Information exigée près des avis (Code de la consommation, art. D111-17) :
+          contrôle ou non, procédure, critère de classement. Procédure réelle :
+          src/pages/api/avis.ts et /avis/merci/. Tri réel : reviewsFor(), date décroissante. */}
+      <p class="mb-8 text-sm text-gris leading-relaxed max-w-3xl">
+        <strong class="text-encre">Comment nous vérifions les avis :</strong> avant publication, nous
+        contrôlons qu'une commande de ce produit existe pour l'adresse email de l'auteur. L'avis est
+        ensuite publié tel quel, critique ou enthousiaste ; seule une insulte ou une donnée personnelle
+        serait retirée. Les avis antérieurs au 30 novembre 2026 viennent de notre précédente boutique
+        en ligne. Ordre d'affichage : du plus récent au plus ancien.
+      </p>
 
       <!-- Synthèse -->
       <div class="mb-10 grid gap-8 sm:grid-cols-[auto_1fr] sm:items-center rounded-xl border border-pierre bg-white p-6">

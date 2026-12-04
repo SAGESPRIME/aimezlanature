@@ -1,4 +1,5 @@
 ---
+import { DATES_CODE } from '../../data/datesPages';
 /**
  * Page revendeur (B2B) — boutiques bio et vendeurs professionnels.
  *
@@ -31,9 +32,10 @@ const jsonLd = buildFaqSchema(faqPro);
 // Virgule décimale française : `4.8` s'écrit « 4,8 » en toutes lettres sur la page.
 const noteFr = SITE.globalRating.toString().replace('.', ',');
 const noteAmazonFr = SITE.amazon.rating.toString().replace('.', ',');
+const modifieLe = DATES_CODE.revendeurs;
 ---
 
-<BaseLayout title={metaTitle} description={metaDescription} jsonLd={jsonLd}>
+<BaseLayout modifieLe={modifieLe} title={metaTitle} description={metaDescription} jsonLd={jsonLd}>
   <!-- HERO -->
   <section class="py-16 lg:py-20 px-4 sm:px-6 bg-nuit text-anis-pale">
     <div class="mx-auto max-w-4xl">

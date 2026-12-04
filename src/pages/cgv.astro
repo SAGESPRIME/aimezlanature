@@ -1,4 +1,5 @@
 ---
+import { DATES_CODE } from '../data/datesPages';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/products';
 import EnTetePage from '../components/EnTetePage.astro';
@@ -9,9 +10,10 @@ const metaDescription =
   "Conditions Générales de Vente d'Aimez la Nature : commande, prix, livraison, droit de rétractation et garanties applicables à vos achats.";
 /** 500 → « 500 g », 2000 → « 2 kg ». */
 const poidsTexte = (g: number) => (g >= 1000 && g % 1000 === 0 ? `${g / 1000} kg` : `${g} g`);
+const modifieLe = DATES_CODE.cgv;
 ---
 
-<BaseLayout title={metaTitle} description={metaDescription}>
+<BaseLayout modifieLe={modifieLe} title={metaTitle} description={metaDescription}>
   <EnTetePage surTitre="Conditions de vente">
     <Fragment slot="titre">Conditions Générales de Vente</Fragment>
   </EnTetePage>

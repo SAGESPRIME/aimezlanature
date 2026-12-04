@@ -16,3 +16,8 @@ export function faqPour(page: PageFaq): { question: string; answer: string }[] {
   if (items.length === 0) throw new Error(`Aucune question publiée pour la page « ${page} »`);
   return items;
 }
+
+/** Date de la dernière modification des questions d'une page (lastmod du sitemap). */
+export function dateFaq(page: PageFaq): string | undefined {
+  return toutes.filter((f) => f.page === page && f._updatedAt).map((f) => f._updatedAt as string).sort().at(-1);
+}

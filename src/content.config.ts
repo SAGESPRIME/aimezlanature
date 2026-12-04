@@ -169,6 +169,7 @@ const faq = defineCollection({
     reponse: z.string().min(5),
     page: z.enum(['faq', 'accueil', 'collection', 'comment-ca-marche', 'utilisations', 'comparatif']),
     ordre: z.number().int(),
+    _updatedAt: z.string().nullish(),
   }),
 });
 

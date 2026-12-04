@@ -92,7 +92,7 @@ export const REQUETE = `{
     metaTitle, metaDescription, _updatedAt
   },
   "faq": *[_type == "faq"] | order(page asc, ordre asc){
-    "id": _id, question, reponse, page, ordre
+    "id": _id, question, reponse, page, ordre, _updatedAt
   }
 }`;
 

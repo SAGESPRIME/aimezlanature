@@ -1,4 +1,5 @@
 ---
+import { DATES_CODE } from '../data/datesPages';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaPacks from '../components/CtaPacks.astro';
 import { SITE } from '../data/products';
@@ -63,9 +64,10 @@ const aboutSchema = {
   url: `${SITE.url}/a-propos/`,
   mainEntity: buildOrganizationSchema(),
 };
+const modifieLe = DATES_CODE.aPropos;
 ---
 
-<BaseLayout title={metaTitle} description={metaDescription} jsonLd={aboutSchema}>
+<BaseLayout modifieLe={modifieLe} title={metaTitle} description={metaDescription} jsonLd={aboutSchema}>
   <!-- HERO -->
   <EnTetePage surTitre="À propos" emplacement="mission">
     <Fragment slot="titre">Une eau meilleure, <em class="not-italic text-foret">sans plastique</em></Fragment>

@@ -1,5 +1,6 @@
 ---
-import { faqPour } from '../../data/faq';
+import { DATES_CODE, plusRecente } from '../../data/datesPages';
+import { faqPour, dateFaq } from '../../data/faq';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Faq from '../../components/Faq.astro';
 import { products, SITE, prixDEntree, getProduct } from '../../data/products';
@@ -41,12 +42,13 @@ const usageGuide = [
   { usage: 'Eau pure en déplacement', pack: getProduct('pack-gourde-ceramique-em')?.shortName ?? '', slug: 'pack-gourde-ceramique-em', perles: 'Gourde + 100 perles' },
   { usage: 'Vous avez déjà des perles', pack: getProduct('gourde-ecologique')?.shortName ?? '', slug: 'gourde-ecologique', perles: 'Gourde 500 ml seule' },
 ];
+const modifieLe = plusRecente(DATES_CODE.collection, dateFaq('collection'), ...products.map((p) => p.updatedAt));
 ---
 
-<BaseLayout title={metaTitle} description={metaDescription} jsonLd={jsonLd}>
+<BaseLayout modifieLe={modifieLe} title={metaTitle} description={metaDescription} jsonLd={jsonLd}>
   <!-- HERO collection -->
   <EnTetePage surTitre="Fabriquées au Japon, procédé EM® original">
-    <Fragment slot="titre">Perles de céramique EM® : purifiez l'eau du robinet naturellement</Fragment>
+    <Fragment slot="titre">Perles de céramique EM® pour l'eau du robinet</Fragment>
       <p>
         Aussi appelées billes de céramique, nos perles d'argile enrichie en Micro-organismes
         Efficaces (EM®) réduisent le chlore, adoucissent le goût et limitent le tartre —
