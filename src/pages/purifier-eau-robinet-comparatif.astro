@@ -1,6 +1,7 @@
 ---
+import { DATES_CODE, plusRecente } from '../data/datesPages';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { faqPour } from '../data/faq';
+import { faqPour, dateFaq } from '../data/faq';
 import Faq from '../components/Faq.astro';
 import CtaPacks from '../components/CtaPacks.astro';
 import AnswerBox from '../components/AnswerBox.astro';
@@ -77,9 +78,10 @@ const jsonLd = [
   }),
   buildFaqSchema(faqItems),
 ];
+const modifieLe = plusRecente(DATES_CODE.comparatif, dateFaq('comparatif'));
 ---
 
-<BaseLayout title={metaTitle} description={metaDescription} jsonLd={jsonLd}>
+<BaseLayout modifieLe={modifieLe} title={metaTitle} description={metaDescription} jsonLd={jsonLd}>
   <!-- HERO -->
   <EnTetePage surTitre="Comparatif · Sans langue de bois" emplacement="comparatif">
     <Fragment slot="titre">Purifier l'eau du robinet : perles, charbon, carafe filtrante ou osmoseur ?</Fragment>

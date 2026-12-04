@@ -1,11 +1,12 @@
 ---
+import { DATES_CODE, plusRecente } from '../data/datesPages';
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Faq from '../components/Faq.astro';
 import AmazonProof from '../components/AmazonProof.astro';
 import Irritants from '../components/Irritants.astro';
-import { SITE, getProduct, prixDEntree } from '../data/products';
-import { faqPour } from '../data/faq';
+import { SITE, getProduct, prixDEntree, products } from '../data/products';
+import { faqPour, dateFaq } from '../data/faq';
 import { guides } from '../data/guides';
 import { conditionsPro } from '../data/revendeur';
 import CarteProduit from '../components/CarteProduit.astro';
@@ -15,9 +16,9 @@ import { extraitAvis } from '../data/reviews';
 import { buildFaqSchema, buildOrganizationSchema, buildWebSiteSchema } from '../lib/seo';
 
 
-const metaTitle = 'Perles Céramique EM® — Purifiez votre eau | Aimez la Nature';
+const metaTitle = 'Perles de céramique EM® : l\'eau du robinet bonne à boire';
 const metaDescription =
-  `Purifiez l'eau du robinet avec nos Perles de Céramique EM® japonaises. ${SITE.totalReviews} avis vérifiés, livraison offerte selon le pack, garantie 30 jours.`;
+  `Perles de céramique EM® : moins de goût de chlore et de tartre dans l'eau du robinet, sans cartouche ni plastique. ${SITE.totalReviews} avis vérifiés, garantie 30 jours.`;
 
 const organizationSchema = buildOrganizationSchema();
 const websiteSchema = buildWebSiteSchema();
@@ -111,9 +112,10 @@ const photoHero = photoSite('accueil');
 const cadreHero = { portrait: 'lg:aspect-[4/5]', carre: 'lg:aspect-square', paysage: 'lg:aspect-[4/3]' }[formatPhoto('accueil')];
 const photoModeEmploi = photoSite('modeEmploi');
 const note = (n: number) => n.toString().replace('.', ',');
+const modifieLe = plusRecente(DATES_CODE.accueil, dateFaq('accueil'), ...products.map((p) => p.updatedAt));
 ---
 
-<BaseLayout title={metaTitle} description={metaDescription} jsonLd={[organizationSchema, websiteSchema, homeFaqSchema]}>
+<BaseLayout modifieLe={modifieLe} title={metaTitle} description={metaDescription} jsonLd={[organizationSchema, websiteSchema, homeFaqSchema]}>
 
   <!-- ══════════════════════════════════
        HERO — texte éditorial + photo en arche (docs/design/systeme.md).
@@ -124,10 +126,10 @@ const note = (n: number) => n.toString().replace('.', ',');
   <section class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[1.05fr_1fr] gap-0 lg:gap-12">
     <div class="flex flex-col justify-center pt-7 pb-12 lg:py-20">
       <p class="entree text-sm text-olive font-medium mb-5">
-        Perles de Céramique EM® authentiques, fabriquées au Japon
+        Authentiques, fabriquées au Japon
       </p>
       <h1 class="entree entree-2 font-display text-[2.75rem] sm:text-6xl xl:text-[4.1rem] text-encre leading-[1.02] mb-6 text-balance">
-        L'eau du robinet, <em class="surligne">purifiée</em> naturellement.
+        Perles de céramique EM : l'eau du robinet, <em class="surligne">bonne</em> à boire.
       </h1>
       <p class="entree entree-3 text-gris text-lg leading-relaxed max-w-[34ch] mb-9">
         Quelques perles d'argile EM® au fond de la carafe, 30 minutes d'attente, et le goût de

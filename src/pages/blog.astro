@@ -1,4 +1,5 @@
 ---
+import { DATES_CODE, plusRecente } from '../data/datesPages';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/products';
 import { blogPosts } from '../data/blogPosts';
@@ -7,7 +8,7 @@ import EnTetePage from '../components/EnTetePage.astro';
 // Titres et description repris de la version aimezlanature.vercel.app/blog.
 const metaTitle = 'Blog Perles de Céramique EM | Aimez la Nature';
 const metaDescription =
-  "Articles et guides sur les perles de céramique EM, la purification naturelle de l'eau et les micro-organismes efficaces. Conseils, comparatifs et astuces.";
+  "Articles et guides sur les perles de céramique EM, l'eau du robinet et les micro-organismes efficaces. Conseils, comparatifs et astuces.";
 
 const jsonLd = [
   {
@@ -41,15 +42,16 @@ function formatDate(iso: string): string {
     timeZone: 'UTC',
   });
 }
+const modifieLe = plusRecente(DATES_CODE.blog, ...blogPosts.map((a) => a.updated ?? a.date));
 ---
 
-<BaseLayout title={metaTitle} description={metaDescription} jsonLd={jsonLd}>
+<BaseLayout modifieLe={modifieLe} title={metaTitle} description={metaDescription} jsonLd={jsonLd}>
   <!-- EN-TÊTE — titre centré + sous-titre, comme la version d'origine -->
   <EnTetePage emplacement="guides">
-    <Fragment slot="titre">Blog — Perles de Céramique EM et Purification de l'Eau</Fragment>
+    <Fragment slot="titre">Blog — Perles de céramique EM et eau du robinet</Fragment>
     <p>
-      Guides, conseils et comparatifs sur les perles de céramique EM et la
-      purification naturelle de l'eau.
+      Guides, conseils et comparatifs sur les perles de céramique EM et l'eau
+      du robinet.
     </p>
   </EnTetePage>
 

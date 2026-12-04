@@ -1,5 +1,6 @@
 ---
-import { faqPour } from '../data/faq';
+import { DATES_CODE, plusRecente } from '../data/datesPages';
+import { faqPour, dateFaq } from '../data/faq';
 import { lienArticle } from '../data/blogPosts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Faq from '../components/Faq.astro';
@@ -59,9 +60,10 @@ const jsonLd = [
   }),
   buildFaqSchema(faqItems),
 ];
+const modifieLe = plusRecente(DATES_CODE.utilisations, dateFaq('utilisations'));
 ---
 
-<BaseLayout title={metaTitle} description={metaDescription} jsonLd={jsonLd}>
+<BaseLayout modifieLe={modifieLe} title={metaTitle} description={metaDescription} jsonLd={jsonLd}>
   <!-- HERO -->
   <EnTetePage surTitre="Guide des utilisations" emplacement="maison">
     <Fragment slot="titre">Les 16 utilisations des perles de céramique EM®</Fragment>

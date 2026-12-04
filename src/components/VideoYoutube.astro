@@ -25,7 +25,7 @@ const lien = `https://www.youtube.com/shorts/${video.id}`;
     class="group relative block aspect-[9/16] overflow-hidden rounded-xl bg-nuit"
     aria-label={`Lire la vidéo : ${video.titre}`}
   >
-    <Image src={video.miniature} alt="" widths={[360, 540]} sizes="22rem" class="h-full w-full object-cover opacity-90 transition-opacity group-hover:opacity-100" />
+    <Image src={video.miniature} alt={`Aperçu de la vidéo : ${video.titre}`} widths={[360, 540]} sizes="22rem" class="h-full w-full object-cover opacity-90 transition-opacity group-hover:opacity-100" />
     <span class="absolute inset-0 flex items-center justify-center" aria-hidden="true">
       <span class="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 shadow-lg transition-transform group-hover:scale-105">
         <svg viewBox="0 0 24 24" class="ml-1 h-7 w-7 text-foret" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>

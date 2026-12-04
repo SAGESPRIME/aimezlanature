@@ -1,4 +1,5 @@
 ---
+import { DATES_CODE } from '../data/datesPages';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { HEBERGEUR } from '../data/hebergeur';
 import { creditsAffiches } from '../data/photosSite';
@@ -11,9 +12,10 @@ const aCrediter = credits.libres.length + credits.studio.length > 0;
 const metaTitle = 'Mentions légales | Aimez la Nature';
 const metaDescription =
   "Mentions légales du site Aimez la Nature : éditeur, hébergement, propriété intellectuelle et protection des données personnelles.";
+const modifieLe = DATES_CODE.mentionsLegales;
 ---
 
-<BaseLayout title={metaTitle} description={metaDescription}>
+<BaseLayout modifieLe={modifieLe} title={metaTitle} description={metaDescription}>
   <EnTetePage surTitre="Informations légales">
     <Fragment slot="titre">Mentions légales</Fragment>
   </EnTetePage>
