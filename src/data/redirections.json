@@ -582,5 +582,49 @@
  {
   "source": "/ebook-utilisations",
   "destination": "/utilisations/"
+ },
+ {
+  "source": "/products/perles-de-ceramique-pack55/",
+  "destination": "/perles-ceramique-em/pack-55-perles/"
+ },
+ {
+  "source": "/products/perles-de-ceramique-pack55",
+  "destination": "/perles-ceramique-em/pack-55-perles/"
+ },
+ {
+  "source": "/products/perles-de-ceramique-pack35/",
+  "destination": "/perles-ceramique-em/"
+ },
+ {
+  "source": "/products/perles-de-ceramique-pack35",
+  "destination": "/perles-ceramique-em/"
+ },
+ {
+  "source": "/pages/perles-de-ceramique-utilisations/",
+  "destination": "/utilisations/"
+ },
+ {
+  "source": "/pages/perles-de-ceramique-utilisations",
+  "destination": "/utilisations/"
+ },
+ {
+  "source": "/pages/perlesceramique/",
+  "destination": "/perles-ceramique-em/"
+ },
+ {
+  "source": "/pages/perlesceramique",
+  "destination": "/perles-ceramique-em/"
+ },
+ {
+  "source": "/products/(.*)",
+  "destination": "/perles-ceramique-em/"
+ },
+ {
+  "source": "/collections/(.*)",
+  "destination": "/perles-ceramique-em/"
+ },
+ {
+  "source": "/pages/(.*)",
+  "destination": "/perles-ceramique-em/"
  }
 ]
