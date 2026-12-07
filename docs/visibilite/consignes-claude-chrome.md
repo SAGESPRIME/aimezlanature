@@ -184,5 +184,56 @@ Aide-moi à créer un compte Pinterest professionnel GRATUIT pour ma marque Aime
 
 ---
 
+## Consigne 6 : Medium, deuxième article
+
+```
+Je suis connecté à Medium (medium.com) avec le compte de ma marque Aimez La Nature. Crée un nouvel article, et ne publie rien sans me montrer d'abord le résultat :
+
+1. Clique sur « Write ».
+- Titre (copie exacte) : Eau du robinet ou eau en bouteille : ce qu'il faut savoir en France
+- Colle le texte ci-dessous. Les lignes qui commencent par « ## » sont des intertitres : mets-les en style « titre », sans les dièses.
+- Les liens entre crochets doivent devenir de vrais liens cliquables sur le texte entre crochets, vers l'adresse entre parenthèses. La dernière phrase est en italique.
+- Ne change aucun mot du texte.
+
+TEXTE DE L'ARTICLE :
+Une bouteille d'eau d'un litre et demi par jour, c'est environ 365 bouteilles par an et par personne. Beaucoup de foyers aimeraient s'en passer, mais une question revient toujours : l'eau du robinet est-elle vraiment une bonne alternative ? Voici ce que disent les sources officielles, et ce que nous avons appris en accompagnant des clients qui ont fait le changement.
+
+## Une eau surveillée deux fois
+
+En France, l'eau du robinet fait l'objet d'une double surveillance. L'exploitant du réseau la contrôle en continu, et les Agences régionales de santé (ARS) réalisent leur propre contrôle sanitaire. Les résultats sont publics, commune par commune : Service-public.fr explique où les consulter. C'est une information que l'on regarde rarement, et qui rassure souvent.
+
+## Le goût de chlore n'est pas un défaut
+
+Ce qui fait fuir la plupart des gens, c'est le goût. Le chlore est ajouté en petite quantité pour que l'eau reste de qualité tout au long des kilomètres de canalisations, jusqu'au robinet. L'Anses explique pourquoi il est utilisé et dans quelles conditions on peut s'en passer : son goût est le signe d'une eau protégée, pas d'une eau de mauvaise qualité.
+
+Il existe des gestes simples pour l'atténuer. Le plus connu : remplir une carafe et la laisser ouverte quelques heures au réfrigérateur. Le froid rend aussi le goût plus neutre. D'autres utilisent des perles de céramique EM, de petites billes d'argile déposées dans la carafe ; selon leur fabricant, elles atténuent le goût et l'odeur de chlore. Ce ne sont pas des filtres, et elles s'utilisent avec une eau déjà potable.
+
+## Ce que l'on sait du plastique des bouteilles
+
+En 2024, une équipe de l'université Columbia a publié dans la revue PNAS une étude sur trois marques d'eau en bouteille vendues aux États-Unis. Avec une nouvelle méthode de mesure, les chercheurs ont compté en moyenne environ 240 000 particules de plastique par litre, dont une grande majorité de nanoplastiques, trop petits pour être vus par les méthodes précédentes. Il s'agit de marques américaines, et l'étude ne dit rien des effets sur la santé ; elle montre surtout que le plastique ne reste pas seulement dans l'emballage.
+
+Côté conservation, l'Anses recommande de garder l'eau du robinet dans un contenant en verre ou en inox. C'est aussi le choix le plus simple au quotidien : une carafe en verre à la maison, une gourde en verre ou en inox pour sortir.
+
+## Combien ça change, concrètement
+
+Le changement le plus visible est dans les placards et les poubelles : plus de packs à porter, plus de bouteilles vides à sortir chaque semaine. À l'échelle d'un foyer de trois personnes qui boivent chacune un litre et demi par jour, ce sont plus de mille bouteilles par an qui ne sont plus achetées. Nous détaillons le calcul et les autres postes, dont le prix au litre, dans [notre comparatif bouteille et robinet](https://aimezlanature.fr/blog/perles-de-ceramique-une-solution-ecologique-et-economique/).
+
+## Les situations où il faut vérifier
+
+Dans quelques cas, il vaut la peine de se renseigner avant de passer à l'eau du robinet : un logement ancien dont les canalisations n'ont pas été refaites, un puits ou une source privée, ou une information de la mairie sur une restriction temporaire. La première chose à faire est alors de consulter les résultats de sa commune, et de demander conseil à sa mairie ou à son ARS.
+
+## Comment s'y mettre sans se forcer
+
+Le plus efficace est de rendre l'eau du robinet aussi accessible que la bouteille : une belle carafe toujours pleine au réfrigérateur, une gourde qui se remplit le matin. Les premiers jours, le goût surprend ; au bout de deux semaines, la plupart des gens n'y pensent plus. Et si le goût de chlore vous gêne vraiment, commencez par la carafe ouverte au frais avant d'acheter quoi que ce soit.
+
+*Cet article est écrit par Aimez La Nature, qui vend des perles de céramique EM pour l'eau du robinet. Notre mode d'emploi est en ligne : [comment ça marche](https://aimezlanature.fr/comment-ca-marche/).*
+
+2. Ajoute au plus 5 tags : « Eau », « Zero Waste », « Écologie », « Plastique », « Développement durable ».
+3. Montre-moi l'aperçu complet et attends ma réponse « PUBLIE ». Ne clique pas sur Publish avant.
+4. Après publication, donne-moi l'adresse (URL) de l'article.
+```
+
+---
+
 Après chaque publication, envoyez l'adresse à Claude Code : il la note dans
 `docs/visibilite/backlinks-log.csv`.
