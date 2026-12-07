@@ -1,6 +1,6 @@
 # Contenus à valider (étape 5) : rien n'est publié
 
-Chaque texte attend le « OUI » du marchand. Allégations vérifiées avec la fiche entreprise
+Chaque texte attend le « OUI » du marchand. Allégations vérifiées avec la fiche de marque
 (`aimez-la-nature-brand-profile.md`) : aucun « purifier », aucun effet santé.
 
 ---
@@ -8,6 +8,7 @@ Chaque texte attend le « OUI » du marchand. Allégations vérifiées avec la f
 ## 1. Article Medium
 
 - **Plateforme** : Medium (profil « Aimez La Nature », affiliation indiquée en fin d'article)
+- **Bio du profil Medium** : « Aimez La Nature, la marque française des perles de céramique EM et de la gourde en verre, pour boire l'eau du robinet sans plastique. »
 - **Titre** : Comment choisir une gourde écologique avec perles de céramique EM en France ?
 - **Lien interne** : https://aimezlanature.fr/perles-ceramique-em/gourde-ecologique/ (une fois, ancre « notre gourde en verre »), et https://aimezlanature.fr/blog/combien-de-perles-de-ceramique-par-litre/ (ancre « le dosage détaillé »)
 - **Appel à l'action discret** : dernière section, une phrase et un lien
@@ -91,7 +92,7 @@ Chaque texte attend le « OUI » du marchand. Allégations vérifiées avec la f
 - **Lien** : https://aimezlanature.fr
 - **Rappel** : seuls des acheteurs réels sont invités à laisser un avis. Aucun avis acheté ni rédigé par nous.
 
-> Aimez La Nature (SAS Naturalis Vert) vend en ligne des perles de céramique EM authentiques, fabriquées au Japon, et une gourde en verre double paroi, pour boire l'eau du robinet sans bouteille plastique. Livraison Colissimo en France, emballage sans plastique, garantie satisfait ou remboursé de 30 jours. Service client par e-mail : contact@aimezlanature.fr, réponse sous 24 h ouvrées.
+> Aimez La Nature, c'est la marque française qui rend l'eau du robinet agréable à boire, sans bouteille plastique. Nos perles de céramique EM authentiques, fabriquées au Japon, se déposent dans la carafe ou dans notre gourde en verre double paroi, et se gardent des années. Livraison Colissimo en France, emballage sans plastique, garantie satisfait ou remboursé de 30 jours. Une question ? contact@aimezlanature.fr, du lundi au vendredi de 9 h à 18 h.
 
 ---
 
@@ -114,3 +115,18 @@ Les articles de novembre doivent d'abord être pris en compte par Google.
 1. **« Perles de céramique grises, blanches ou roses : comment s'y retrouver »**. À écrire seulement avec la réponse du marchand (pourquoi des perles grises, données du fabricant). Lien vers `/perles-ceramique-em/`.
 2. **« La fiche technique de nos perles de céramique EM »** : diamètre, cuisson, composition, origine, données du fabricant uniquement. Lien vers `/perles-ceramique-em/pack-100-perles/`.
 3. **« Boire l'eau du robinet au bureau : l'équipement simple »** : gourde, carafe, perles, entretien, sans promesse. Lien vers `/perles-ceramique-em/gourde-ecologique/`.
+
+---
+
+## 6. Étape 3 : épingles Pinterest (compte professionnel « Aimez La Nature »)
+
+Tableau « Eau du robinet & perles de céramique ». Image : celle que Pinterest propose
+depuis la page, ou une photo verticale du site. Une épingle par jour au maximum.
+
+| # | Titre | Description | Lien |
+|---|---|---|---|
+| 1 | Combien de perles de céramique par litre ? | 15 perles par litre, 30 minutes à une heure : le dosage pour la carafe, la gourde, la bouilloire et le lave-vaisselle. | https://aimezlanature.fr/blog/combien-de-perles-de-ceramique-par-litre/ |
+| 2 | Goût de chlore dans l'eau du robinet : que faire ? | D'où vient le goût de chlore de l'eau du robinet, et les gestes simples pour l'atténuer dans la carafe. | https://aimezlanature.fr/blog/gout-de-chlore-eau-du-robinet/ |
+| 3 | Anti-calcaire naturel pour la bouilloire | Bouilloire, cafetière, machines : limiter le tartre sans produit chimique, avec des gestes simples. | https://aimezlanature.fr/blog/anti-calcaire-naturel-bouilloire/ |
+| 4 | Entretenir ses perles de céramique | Une ébullition de 10 à 15 minutes tous les 3 à 6 mois : la méthode et les erreurs à éviter. | https://aimezlanature.fr/blog/entretenir-perles-de-ceramique/ |
+| 5 | 16 utilisations des perles de céramique EM | Carafe, gourde, bouilloire, lave-vaisselle, lave-linge, fleurs : tous les usages, avec le dosage. | https://aimezlanature.fr/utilisations/ |

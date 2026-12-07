@@ -300,6 +300,25 @@ export interface Expedition {
   lignes: { description: string; quantite: number }[];
 }
 
+/**
+ * Fiche produit où le client peut laisser son avis (formulaire #donner-avis),
+ * d'après le nom de l'article commandé ; la collection sinon. Seuls les
+ * acheteurs reçoivent cet email : la demande d'avis vise de vrais clients.
+ */
+export function lienAvis(lignes: { description: string }[]): string {
+  const nom = lignes[0]?.description ?? '';
+  const slug = /pack\s*gourde/i.test(nom)
+    ? 'pack-gourde-ceramique-em'
+    : /gourde/i.test(nom)
+      ? 'gourde-ecologique'
+      : /pack\s*100/i.test(nom)
+        ? 'pack-100-perles'
+        : /pack\s*55/i.test(nom)
+          ? 'pack-55-perles'
+          : null;
+  return slug ? `${baseLiens()}/perles-ceramique-em/${slug}/#donner-avis` : `${baseLiens()}/perles-ceramique-em/`;
+}
+
 export function sujetExpedition(e: Expedition): string {
   return `Votre colis Aimez la Nature est en route (${e.numeroCommande})`;
 }
@@ -316,6 +335,9 @@ export function texteExpedition(e: Expedition): string {
     `Suivre le colis : ${e.lienSuivi}`,
     '',
     'Livraison habituelle sous 2 à 5 jours ouvrés.',
+    '',
+    `Après quelques jours d'utilisation, votre avis aide d'autres familles à se décider : ${lienAvis(e.lignes)}`,
+    '',
     'Une question ? Répondez simplement à cet email.',
     '',
     'Aimez la Nature',
@@ -356,6 +378,10 @@ export function htmlExpedition(e: Expedition): string {
 <tr><td style="padding:24px 32px 0 32px;">
 <p style="margin:0 0 14px 0;color:${GRIS};font-size:14px;">Numéro de suivi&nbsp;: <strong style="color:${ENCRE};">${echapperHtml(e.numeroSuivi)}</strong></p>
 <a href="${echapperHtml(e.lienSuivi)}" style="display:inline-block;background:#237F2C;color:#ffffff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold;font-size:15px;">Suivre mon colis</a>
+</td></tr>
+
+<tr><td style="padding:24px 32px 0 32px;">
+<p style="margin:0;color:${GRIS};font-size:14px;line-height:1.6;">Après quelques jours d'utilisation, votre avis aide d'autres familles à se décider&nbsp;: <a href="${echapperHtml(lienAvis(e.lignes))}" style="color:#237F2C;font-weight:bold;">donner mon avis</a>.</p>
 </td></tr>
 
 <tr><td style="padding:24px 32px 32px 32px;">
