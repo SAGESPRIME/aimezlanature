@@ -50,6 +50,16 @@ Chaque texte attend le « OUI » du marchand. Allégations vérifiées avec la f
 >
 > La gourde se lave à la main, à l'eau tiède savonneuse, en retirant les perles avant. Les perles, elles, s'entretiennent à part : une ébullition de 10 à 15 minutes dans de l'eau claire tous les 3 à 6 mois, sans savon ni vinaigre. Elles se gardent ensuite des années. Entre deux entretiens, il suffit de remplir la gourde au robinet et d'attendre 30 minutes à une heure avant de boire. Pour le dosage selon chaque contenant, nous avons réuni [le dosage détaillé](https://aimezlanature.fr/blog/combien-de-perles-de-ceramique-par-litre/) dans un guide.
 >
+> ## Les erreurs qui déçoivent
+>
+> La première est de goûter trop tôt. Cinq minutes après le remplissage, l'eau a encore son goût de chlore : il faut patienter au moins une demi-heure. Remplir la gourde le soir pour le lendemain matin règle la question.
+>
+> La deuxième est de mettre trop peu de perles. Trois ou quatre perles dans une gourde de 500 ml ne changent pas grand-chose ; restez sur la base de 15 perles par litre.
+>
+> La troisième est de laver les perles au liquide vaisselle ou au vinaigre. Elles n'en ont pas besoin, et un résidu de savon donne justement un goût à l'eau. L'eau bouillante suffit.
+>
+> Enfin, une gourde oubliée plusieurs jours au soleil, fermée, n'est jamais une bonne idée, avec ou sans perles. Videz-la et rincez-la chaque soir, puis remplissez-la au robinet le lendemain.
+>
 > ## En résumé
 >
 > Pour bien choisir : un matériau qui ne donne pas de goût (verre ou inox), une contenance adaptée à vos trajets, si possible un compartiment pour les perles, et des perles EM dont l'origine est vérifiable. Avec ces quatre points, la gourde remplace sans peine l'eau en bouteille au quotidien.
