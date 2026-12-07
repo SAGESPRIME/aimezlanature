@@ -9,7 +9,7 @@ figure ici ou sur aimezlanature.fr. Dernière mise à jour : 7 décembre 2026.
 - **Société** : SAS Naturalis Vert
 - **Adresse du siège** : 145 rue de Noisy-le-Sec, CS 20008, 93260 Les Lilas, France
 - **SIREN** : 943 746 636 · **SIRET (siège)** : 943 746 636 00019 · **RCS** : Bobigny · **APE** : 47.91A (Annuaire des entreprises, 07/12/2026)
-- **TVA intracommunautaire** : FR40943746636 (calculé à partir du SIREN, `[À CONFIRMER]`) · **Capital social** : `[À FOURNIR]`
+- **TVA intracommunautaire** : FR40943746636 (calculé à partir du SIREN, `[À CONFIRMER]`) · **Capital social** : 1 000 €
 - **Société créée le** : 15 avril 2025 (la marque, elle, est déposée depuis 2020)
 - **E-mail** : contact@aimezlanature.fr
 - **Téléphone** : non public (contact par e-mail ou par le formulaire)
