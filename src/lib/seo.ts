@@ -26,6 +26,9 @@ export function buildOrganizationSchema() {
     '@context': 'https://schema.org',
     ...organisationRef(),
     legalName: 'SAS Naturalis Vert',
+    // Annuaire des entreprises (data.gouv.fr), relevé le 07/12/2026.
+    taxID: '943746636',
+    identifier: { '@type': 'PropertyValue', propertyID: 'SIRET', value: '94374663600019' },
     description: SITE.description,
     // Création de la marque (source : le marchand), à ne pas confondre avec le
     // dépôt INPI n° 4664991 publié le 31/07/2020.
@@ -45,6 +48,12 @@ export function buildOrganizationSchema() {
       contactType: 'customer service',
       ...CONTACT,
       availableLanguage: 'French',
+      hoursAvailable: {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        opens: '09:00',
+        closes: '18:00',
+      },
     },
   };
 }
