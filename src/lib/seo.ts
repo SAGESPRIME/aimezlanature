@@ -28,6 +28,7 @@ export function buildOrganizationSchema() {
     legalName: 'SAS Naturalis Vert',
     // Annuaire des entreprises (data.gouv.fr), relevé le 07/12/2026.
     taxID: '943746636',
+    vatID: 'FR40943746636',
     identifier: { '@type': 'PropertyValue', propertyID: 'SIRET', value: '94374663600019' },
     description: SITE.description,
     // Création de la marque (source : le marchand), à ne pas confondre avec le
