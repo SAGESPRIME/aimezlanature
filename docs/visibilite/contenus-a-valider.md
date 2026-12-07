@@ -1,6 +1,6 @@
 # Contenus à valider (étape 5) : rien n'est publié
 
-Chaque texte attend le « OUI » du marchand. Allégations vérifiées avec la fiche entreprise
+Chaque texte attend le « OUI » du marchand. Allégations vérifiées avec la fiche de marque
 (`aimez-la-nature-brand-profile.md`) : aucun « purifier », aucun effet santé.
 
 ---
@@ -8,6 +8,7 @@ Chaque texte attend le « OUI » du marchand. Allégations vérifiées avec la f
 ## 1. Article Medium
 
 - **Plateforme** : Medium (profil « Aimez La Nature », affiliation indiquée en fin d'article)
+- **Bio du profil Medium** : « Aimez La Nature, la marque française des perles de céramique EM et de la gourde en verre, pour boire l'eau du robinet sans plastique. »
 - **Titre** : Comment choisir une gourde écologique avec perles de céramique EM en France ?
 - **Lien interne** : https://aimezlanature.fr/perles-ceramique-em/gourde-ecologique/ (une fois, ancre « notre gourde en verre »), et https://aimezlanature.fr/blog/combien-de-perles-de-ceramique-par-litre/ (ancre « le dosage détaillé »)
 - **Appel à l'action discret** : dernière section, une phrase et un lien
@@ -91,7 +92,7 @@ Chaque texte attend le « OUI » du marchand. Allégations vérifiées avec la f
 - **Lien** : https://aimezlanature.fr
 - **Rappel** : seuls des acheteurs réels sont invités à laisser un avis. Aucun avis acheté ni rédigé par nous.
 
-> Aimez La Nature (SAS Naturalis Vert) vend en ligne des perles de céramique EM authentiques, fabriquées au Japon, et une gourde en verre double paroi, pour boire l'eau du robinet sans bouteille plastique. Livraison Colissimo en France, emballage sans plastique, garantie satisfait ou remboursé de 30 jours. Service client par e-mail : contact@aimezlanature.fr, réponse sous 24 h ouvrées.
+> Aimez La Nature, c'est la marque française qui rend l'eau du robinet agréable à boire, sans bouteille plastique. Nos perles de céramique EM authentiques, fabriquées au Japon, se déposent dans la carafe ou dans notre gourde en verre double paroi, et se gardent des années. Livraison Colissimo en France, emballage sans plastique, garantie satisfait ou remboursé de 30 jours. Une question ? contact@aimezlanature.fr, du lundi au vendredi de 9 h à 18 h.
 
 ---
 
