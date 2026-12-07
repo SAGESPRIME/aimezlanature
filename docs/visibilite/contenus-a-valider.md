@@ -130,3 +130,71 @@ depuis la page, ou une photo verticale du site. Une épingle par jour au maximum
 | 3 | Anti-calcaire naturel pour la bouilloire | Bouilloire, cafetière, machines : limiter le tartre sans produit chimique, avec des gestes simples. | https://aimezlanature.fr/blog/anti-calcaire-naturel-bouilloire/ |
 | 4 | Entretenir ses perles de céramique | Une ébullition de 10 à 15 minutes tous les 3 à 6 mois : la méthode et les erreurs à éviter. | https://aimezlanature.fr/blog/entretenir-perles-de-ceramique/ |
 | 5 | 16 utilisations des perles de céramique EM | Carafe, gourde, bouilloire, lave-vaisselle, lave-linge, fleurs : tous les usages, avec le dosage. | https://aimezlanature.fr/utilisations/ |
+
+---
+
+## 7. Étape 4 : deuxième article Medium
+
+- **Plateforme** : Medium (profil « Aimez La Nature »)
+- **Titre** : Eau du robinet ou eau en bouteille : ce qu'il faut savoir en France
+- **Liens** : https://aimezlanature.fr/blog/perles-de-ceramique-une-solution-ecologique-et-economique/ (ancre « notre comparatif bouteille et robinet »), https://aimezlanature.fr/comment-ca-marche/ (phrase finale)
+- **Sources citées** (déjà vérifiées pour le site) : Santé.fr (contrôle de l'eau), Service-public.fr (résultats par commune), Anses (chlore ; conservation de l'eau), université Columbia (PNAS, 2024)
+- **Vérification des allégations** : aucun effet santé, aucune promesse sur les perles au-delà du goût « selon le fabricant »
+
+**Brouillon (environ 730 mots)**
+
+> Une bouteille d'eau d'un litre et demi par jour, c'est environ 365 bouteilles par an et par personne. Beaucoup de foyers aimeraient s'en passer, mais une question revient toujours : l'eau du robinet est-elle vraiment une bonne alternative ? Voici ce que disent les sources officielles, et ce que nous avons appris en accompagnant des clients qui ont fait le changement.
+>
+> ## Une eau surveillée deux fois
+>
+> En France, l'eau du robinet fait l'objet d'une double surveillance. L'exploitant du réseau la contrôle en continu, et les Agences régionales de santé (ARS) réalisent leur propre contrôle sanitaire. Les résultats sont publics, commune par commune : Service-public.fr explique où les consulter. C'est une information que l'on regarde rarement, et qui rassure souvent.
+>
+> ## Le goût de chlore n'est pas un défaut
+>
+> Ce qui fait fuir la plupart des gens, c'est le goût. Le chlore est ajouté en petite quantité pour que l'eau reste de qualité tout au long des kilomètres de canalisations, jusqu'au robinet. L'Anses explique pourquoi il est utilisé et dans quelles conditions on peut s'en passer : son goût est le signe d'une eau protégée, pas d'une eau de mauvaise qualité.
+>
+> Il existe des gestes simples pour l'atténuer. Le plus connu : remplir une carafe et la laisser ouverte quelques heures au réfrigérateur. Le froid rend aussi le goût plus neutre. D'autres utilisent des perles de céramique EM, de petites billes d'argile déposées dans la carafe ; selon leur fabricant, elles atténuent le goût et l'odeur de chlore. Ce ne sont pas des filtres, et elles s'utilisent avec une eau déjà potable.
+>
+> ## Ce que l'on sait du plastique des bouteilles
+>
+> En 2024, une équipe de l'université Columbia a publié dans la revue PNAS une étude sur trois marques d'eau en bouteille vendues aux États-Unis. Avec une nouvelle méthode de mesure, les chercheurs ont compté en moyenne environ 240 000 particules de plastique par litre, dont une grande majorité de nanoplastiques, trop petits pour être vus par les méthodes précédentes. Il s'agit de marques américaines, et l'étude ne dit rien des effets sur la santé ; elle montre surtout que le plastique ne reste pas seulement dans l'emballage.
+>
+> Côté conservation, l'Anses recommande de garder l'eau du robinet dans un contenant en verre ou en inox. C'est aussi le choix le plus simple au quotidien : une carafe en verre à la maison, une gourde en verre ou en inox pour sortir.
+>
+> ## Combien ça change, concrètement
+>
+> Le changement le plus visible est dans les placards et les poubelles : plus de packs à porter, plus de bouteilles vides à sortir chaque semaine. À l'échelle d'un foyer de trois personnes qui boivent chacune un litre et demi par jour, ce sont plus de mille bouteilles par an qui ne sont plus achetées. Nous détaillons le calcul et les autres postes, dont le prix au litre, dans [notre comparatif bouteille et robinet](https://aimezlanature.fr/blog/perles-de-ceramique-une-solution-ecologique-et-economique/).
+>
+> ## Les situations où il faut vérifier
+>
+> Dans quelques cas, il vaut la peine de se renseigner avant de passer à l'eau du robinet : un logement ancien dont les canalisations n'ont pas été refaites, un puits ou une source privée, ou une information de la mairie sur une restriction temporaire. La première chose à faire est alors de consulter les résultats de sa commune, et de demander conseil à sa mairie ou à son ARS.
+>
+> ## Comment s'y mettre sans se forcer
+>
+> Le plus efficace est de rendre l'eau du robinet aussi accessible que la bouteille : une belle carafe toujours pleine au réfrigérateur, une gourde qui se remplit le matin. Les premiers jours, le goût surprend ; au bout de deux semaines, la plupart des gens n'y pensent plus. Et si le goût de chlore vous gêne vraiment, commencez par la carafe ouverte au frais avant d'acheter quoi que ce soit.
+>
+> *Cet article est écrit par Aimez La Nature, qui vend des perles de céramique EM pour l'eau du robinet. Notre mode d'emploi est en ligne : [comment ça marche](https://aimezlanature.fr/comment-ca-marche/).*
+
+---
+
+## 8. Étape 4 : proposition de test aux blogs zéro déchet
+
+- **Destinataires** (à choisir par le marchand, via leur page contact) : Angie Be Green (cité 3 fois par l'aperçu IA de Google), Mon Eau Saine, et 2 ou 3 blogs zéro déchet que vous lisez vous-même
+- **Envoi** : depuis contact@aimezlanature.fr, un e-mail personnalisé par blog (jamais en masse)
+- **Règle** : produit offert, avis libre, aucune obligation de publier ni de lien. S'ils publient, la loi de 2023 sur l'influence commerciale leur impose d'indiquer « produit offert » ou « collaboration commerciale ».
+
+**Objet** : Proposition de test : perles de céramique EM pour la carafe
+
+> Bonjour [Prénom],
+>
+> Je lis [nom du blog] depuis un moment, notamment votre article sur [sujet réel lu sur le blog].
+>
+> Je suis à l'origine d'Aimez La Nature, une petite marque française de perles de céramique EM : on les dépose dans la carafe ou la gourde pour profiter de l'eau du robinet sans bouteille plastique.
+>
+> Je vous propose de vous envoyer un Pack 100 à tester librement, sans aucune contrepartie : vous n'avez aucune obligation d'en parler, et si vous en parlez, votre avis reste entièrement le vôtre, critiques comprises.
+>
+> Si cela vous intéresse, il me suffit d'une adresse de livraison. Notre guide d'utilisation est ici : https://aimezlanature.fr/comment-ca-marche/
+>
+> Belle journée,
+> [Votre prénom]
+> Aimez La Nature, contact@aimezlanature.fr

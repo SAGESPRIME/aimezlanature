@@ -116,3 +116,13 @@ destination à indiquer dans le profil.
 |---|---|---|---|---|---|---|
 | https://aimezlanature.fr/ | oui | « aimez la nature perles » : à relever | à relever | – | 96 site, 816 Amazon | Merchant Center |
 | (chaque nouvelle fiche) | | | | | | |
+
+## Étape 4 : mesure (point de départ du 07/12/2026)
+
+À relever **le 4 janvier 2027** (4 semaines après le lancement), puis chaque mois :
+1. **Search Console** › Performances › 28 derniers jours : exporter « Requêtes » et « Pages » (CSV) et me les envoyer.
+2. **Bing Webmaster Tools** (une fois le site importé) › Performances de recherche, et le rapport « AI Performance » s'il est disponible.
+3. **Test des 20 questions** (`docs/seo/panel-prompts.md`) dans l'aperçu IA de Google, ChatGPT et Perplexity : noter « cité / non cité » et qui l'est à votre place.
+4. **Profils créés** : envoyer leurs adresses pour le journal `backlinks-log.csv`.
+
+Je compare ensuite avec ce point de départ et je propose les corrections : textes, liens, prochains profils.
