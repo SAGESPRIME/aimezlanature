@@ -6,6 +6,31 @@ mots de passe à Claude.
 
 ---
 
+## Consigne 0 : créer les comptes (à lancer avant les consignes 1 à 3)
+
+```
+Aide-moi à créer trois comptes pour ma marque Aimez La Nature (site https://aimezlanature.fr), un site à la fois, dans cet ordre : Medium, Trustpilot Business, Reddit.
+
+Règles pour les trois :
+- Adresse e-mail : contact@aimezlanature.fr, ou le bouton « Continuer avec Google » si je suis déjà connecté à mon compte Google.
+- Je tape moi-même les mots de passe, les codes de vérification reçus par e-mail ou SMS, et je résous moi-même les captchas. Quand l'un d'eux apparaît, arrête-toi et dis-moi ce qu'il faut faire.
+- N'accepte aucune offre payante, aucun essai gratuit qui demande une carte bancaire, aucun abonnement à une newsletter.
+- Coche seulement les cases obligatoires (conditions d'utilisation). Montre-moi chaque écran de conditions avant d'accepter.
+- Ne publie rien et n'envoie aucun message : on publiera ensuite avec les consignes 1 à 3.
+
+1. Medium : https://medium.com/m/signin → « Sign up ». Nom affiché : « Aimez La Nature ».
+2. Trustpilot Business : https://business.trustpilot.com/signup (offre « Free »). Site : aimezlanature.fr. Nom de l'entreprise : Aimez La Nature. Pays : France. Si un e-mail de vérification arrive sur contact@aimezlanature.fr, attends que je clique sur le lien.
+3. Reddit : https://www.reddit.com/register. Compte PERSONNEL (pas au nom de la marque) : propose-moi 3 pseudos simples et neutres, je choisis.
+
+À la fin, récapitule les comptes créés (site, adresse du profil, e-mail utilisé), sans jamais afficher de mot de passe.
+```
+
+**À savoir pour Reddit** : un compte tout neuf est souvent filtré automatiquement sur les
+gros forums comme r/ZeroWaste (karma minimum). Laissez le compte vivre 1 à 2 semaines en
+commentant sincèrement d'autres sujets qui vous intéressent avant la consigne 3.
+
+---
+
 ## Consigne 1 : Medium (profil + article)
 
 ```
