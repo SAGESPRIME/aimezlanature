@@ -115,3 +115,18 @@ Les articles de novembre doivent d'abord être pris en compte par Google.
 1. **« Perles de céramique grises, blanches ou roses : comment s'y retrouver »**. À écrire seulement avec la réponse du marchand (pourquoi des perles grises, données du fabricant). Lien vers `/perles-ceramique-em/`.
 2. **« La fiche technique de nos perles de céramique EM »** : diamètre, cuisson, composition, origine, données du fabricant uniquement. Lien vers `/perles-ceramique-em/pack-100-perles/`.
 3. **« Boire l'eau du robinet au bureau : l'équipement simple »** : gourde, carafe, perles, entretien, sans promesse. Lien vers `/perles-ceramique-em/gourde-ecologique/`.
+
+---
+
+## 6. Étape 3 : épingles Pinterest (compte professionnel « Aimez La Nature »)
+
+Tableau « Eau du robinet & perles de céramique ». Image : celle que Pinterest propose
+depuis la page, ou une photo verticale du site. Une épingle par jour au maximum.
+
+| # | Titre | Description | Lien |
+|---|---|---|---|
+| 1 | Combien de perles de céramique par litre ? | 15 perles par litre, 30 minutes à une heure : le dosage pour la carafe, la gourde, la bouilloire et le lave-vaisselle. | https://aimezlanature.fr/blog/combien-de-perles-de-ceramique-par-litre/ |
+| 2 | Goût de chlore dans l'eau du robinet : que faire ? | D'où vient le goût de chlore de l'eau du robinet, et les gestes simples pour le faire disparaître de la carafe. | https://aimezlanature.fr/blog/gout-de-chlore-eau-du-robinet/ |
+| 3 | Anti-calcaire naturel pour la bouilloire | Bouilloire, cafetière, machines : limiter le tartre sans produit chimique, avec des gestes simples. | https://aimezlanature.fr/blog/anti-calcaire-naturel-bouilloire/ |
+| 4 | Entretenir ses perles de céramique | Une ébullition de 10 à 15 minutes tous les 3 à 6 mois : la méthode et les erreurs à éviter. | https://aimezlanature.fr/blog/entretenir-perles-de-ceramique/ |
+| 5 | 16 utilisations des perles de céramique EM | Carafe, gourde, bouilloire, lave-vaisselle, lave-linge, fleurs : tous les usages, avec le dosage. | https://aimezlanature.fr/utilisations/ |
