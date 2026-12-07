@@ -626,5 +626,17 @@
  {
   "source": "/pages/(.*)",
   "destination": "/perles-ceramique-em/"
+ },
+ {
+  "source": "/blogs/comment-utiliser-les-perles-ceramique/",
+  "destination": "/comment-ca-marche/"
+ },
+ {
+  "source": "/blogs/comment-utiliser-les-perles-ceramique",
+  "destination": "/comment-ca-marche/"
+ },
+ {
+  "source": "/blogs/(.*)",
+  "destination": "/blog/"
  }
 ]

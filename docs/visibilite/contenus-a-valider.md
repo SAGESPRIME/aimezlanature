@@ -1,0 +1,116 @@
+# Contenus à valider (étape 5) : rien n'est publié
+
+Chaque texte attend le « OUI » du marchand. Allégations vérifiées avec la fiche entreprise
+(`aimez-la-nature-brand-profile.md`) : aucun « purifier », aucun effet santé.
+
+---
+
+## 1. Article Medium
+
+- **Plateforme** : Medium (profil « Aimez La Nature », affiliation indiquée en fin d'article)
+- **Titre** : Comment choisir une gourde écologique avec perles de céramique EM en France ?
+- **Lien interne** : https://aimezlanature.fr/perles-ceramique-em/gourde-ecologique/ (une fois, ancre « notre gourde en verre »), et https://aimezlanature.fr/blog/combien-de-perles-de-ceramique-par-litre/ (ancre « le dosage détaillé »)
+- **Appel à l'action discret** : dernière section, une phrase et un lien
+- **Vérification des allégations** : effets attribués au fabricant, aucun bénéfice santé, aucune comparaison chiffrée non sourcée
+
+**Structure**
+- H2 Pourquoi associer une gourde et des perles de céramique
+- H2 Le matériau : verre, inox ou plastique
+- H2 La contenance et l'usage
+- H2 Un compartiment pour les perles, ou pas
+- H2 Reconnaître des perles EM authentiques
+- H2 L'entretien au quotidien
+- H2 En résumé
+
+**Brouillon (environ 1 000 mots)**
+
+> Remplir sa gourde au robinet plutôt qu'acheter des bouteilles : l'idée est simple, et de plus en plus de gens la mettent en pratique. Ce qui freine souvent, c'est le goût de chlore de l'eau du robinet. C'est là qu'interviennent les perles de céramique EM, de petites billes d'argile que l'on dépose dans l'eau. Encore faut-il choisir une gourde qui s'y prête. Voici les points que nous regardons, après plusieurs années à vendre ces perles en France.
+>
+> ## Pourquoi associer une gourde et des perles de céramique
+>
+> En France, l'eau du robinet est contrôlée et potable. Son goût de chlore vient du désinfectant ajouté en petite quantité pour qu'elle reste de qualité jusqu'au robinet. Selon le guide de leur fabricant, les perles de céramique EM atténuent ce goût et cette odeur. Dans une gourde, elles voyagent avec vous : vous remplissez au premier robinet venu, et l'eau se boit avec plus de plaisir. Ce ne sont pas des filtres, et elles ne remplacent pas un traitement de l'eau quand l'eau n'est pas potable (source, rivière).
+>
+> ## Le matériau : verre, inox ou plastique
+>
+> C'est le premier critère. Une gourde en plastique peut garder des odeurs et prend parfois un goût avec le temps. Le verre ne donne aucun goût à l'eau et se nettoie facilement ; en version double paroi, il protège mieux des chocs et garde la boisson à température. L'inox est plus résistant aux chutes, mais il est opaque : on ne voit ni le niveau d'eau ni les perles. Pour un usage quotidien en ville ou au bureau, le verre double paroi est un bon compromis ; pour la randonnée, l'inox reste plus robuste.
+>
+> ## La contenance et l'usage
+>
+> Le dosage habituel est de 15 perles par litre. Une gourde de 500 ml demande donc 8 à 10 perles, une gourde de 75 cl 11 à 12. Une gourde de 500 ml tient dans un sac et dans la plupart des porte-gobelets ; au-delà, elle devient lourde, surtout en verre. Demandez-vous où vous la remplirez : si vous avez un point d'eau au bureau ou sur votre trajet, une petite contenance suffit largement.
+>
+> ## Un compartiment pour les perles, ou pas
+>
+> Les perles peuvent simplement reposer au fond de la gourde. Le défaut : elles roulent vers le goulot quand on boit. Certaines gourdes ont un compartiment dans le fond qui les maintient en place. C'est plus agréable, et cela évite de les perdre en vidant la gourde. Vérifiez que le compartiment s'ouvre facilement : il faudra sortir les perles pour les entretenir.
+>
+> ## Reconnaître des perles EM authentiques
+>
+> Des billes de céramique sans micro-organismes EM se vendent sous des noms proches, souvent moins cher. À l'œil, rien ne les distingue. Les perles EM viennent d'un procédé mis au point au Japon par le Pr Teruo Higa, et l'organisation qui le diffuse certifie fabricants et revendeurs. Demandez l'origine des perles et le nom du revendeur ; un vendeur sérieux répond sans difficulté.
+>
+> ## L'entretien au quotidien
+>
+> La gourde se lave à la main, à l'eau tiède savonneuse, en retirant les perles avant. Les perles, elles, s'entretiennent à part : une ébullition de 10 à 15 minutes dans de l'eau claire tous les 3 à 6 mois, sans savon ni vinaigre. Elles se gardent ensuite des années. Entre deux entretiens, il suffit de remplir la gourde au robinet et d'attendre 30 minutes à une heure avant de boire. Pour le dosage selon chaque contenant, nous avons réuni [le dosage détaillé](https://aimezlanature.fr/blog/combien-de-perles-de-ceramique-par-litre/) dans un guide.
+>
+> ## Les erreurs qui déçoivent
+>
+> La première est de goûter trop tôt. Cinq minutes après le remplissage, l'eau a encore son goût de chlore : il faut patienter au moins une demi-heure. Remplir la gourde le soir pour le lendemain matin règle la question.
+>
+> La deuxième est de mettre trop peu de perles. Trois ou quatre perles dans une gourde de 500 ml ne changent pas grand-chose ; restez sur la base de 15 perles par litre.
+>
+> La troisième est de laver les perles au liquide vaisselle ou au vinaigre. Elles n'en ont pas besoin, et un résidu de savon donne justement un goût à l'eau. L'eau bouillante suffit.
+>
+> Enfin, une gourde oubliée plusieurs jours au soleil, fermée, n'est jamais une bonne idée, avec ou sans perles. Videz-la et rincez-la chaque soir, puis remplissez-la au robinet le lendemain.
+>
+> ## En résumé
+>
+> Pour bien choisir : un matériau qui ne donne pas de goût (verre ou inox), une contenance adaptée à vos trajets, si possible un compartiment pour les perles, et des perles EM dont l'origine est vérifiable. Avec ces quatre points, la gourde remplace sans peine l'eau en bouteille au quotidien.
+>
+> *Cet article est écrit par Aimez La Nature, qui vend des perles de céramique EM et [notre gourde en verre](https://aimezlanature.fr/perles-ceramique-em/gourde-ecologique/) conçue pour les accueillir.*
+
+---
+
+## 2. Post Reddit
+
+- **Plateforme** : r/ZeroWaste (communauté réelle, en anglais, très stricte sur l'autopromotion). Je n'ai pas pu relire ses règles d'ici : **le marchand les lit avant de poster**. Si l'autopromotion y est interdite, on ne poste pas : on répond seulement, de façon utile, aux questions existantes sur le goût de l'eau du robinet.
+- **Format** : réponse à une question existante plutôt qu'un nouveau post. Affiliation toujours déclarée.
+- **Lien** : aucun lien sauf si quelqu'un le demande. Dans ce cas, `/comment-ca-marche/`.
+- **Vérification des allégations** : effet attribué au fabricant, pas de santé.
+
+**Brouillon (réponse à « How do you make tap water taste better without a filter? »)**
+
+> Disclosure first: I run a small French shop that sells EM ceramic beads, so take this with that in mind.
+>
+> A few things that work without any product: fill a jug and leave it open in the fridge for a few hours, chlorine taste fades a lot on its own. Cold water also tastes more neutral than room-temperature water.
+>
+> If you want to try ceramic beads, the usual dose is about 15 per litre, then wait 30 to 60 minutes. According to the manufacturer they reduce the chlorine taste and limescale; they are not a filter and won't treat water that isn't already safe to drink. You boil them every few months and they last for years, so no cartridges. Check the origin though: plenty of plain ceramic balls are sold under similar names.
+
+---
+
+## 3. Description Trustpilot
+
+- **Plateforme** : Trustpilot (profil entreprise gratuit)
+- **Lien** : https://aimezlanature.fr
+- **Rappel** : seuls des acheteurs réels sont invités à laisser un avis. Aucun avis acheté ni rédigé par nous.
+
+> Aimez La Nature (SAS Naturalis Vert) vend en ligne des perles de céramique EM authentiques, fabriquées au Japon, et une gourde en verre double paroi, pour boire l'eau du robinet sans bouteille plastique. Livraison Colissimo en France, emballage sans plastique, garantie satisfait ou remboursé de 30 jours. Service client par e-mail : contact@aimezlanature.fr, réponse sous 24 h ouvrées.
+
+---
+
+## 4. Description LinkedIn (page entreprise)
+
+- **Plateforme** : LinkedIn
+- **Lien** : https://aimezlanature.fr/a-propos/
+- **Secteur** : Commerce de détail / Biens de consommation
+
+> Aimez La Nature aide les foyers à passer de l'eau en bouteille à l'eau du robinet. Nous vendons des perles de céramique EM authentiques, fabriquées au Japon, et une gourde en verre prévue pour les accueillir : un objet durable, sans cartouche ni abonnement, qui s'entretient par simple ébullition.
+>
+> Revendeur agréé EM, nous travaillons aussi avec les magasins bio et les professionnels via un espace revendeurs dédié. Marque française créée en 2020, déposée à l'INPI.
+
+---
+
+## 5. Trois sujets de blog pour aimezlanature.fr (à partir de février, pas avant)
+
+Les articles de novembre doivent d'abord être pris en compte par Google.
+
+1. **« Perles de céramique grises, blanches ou roses : comment s'y retrouver »**. À écrire seulement avec la réponse du marchand (pourquoi des perles grises, données du fabricant). Lien vers `/perles-ceramique-em/`.
+2. **« La fiche technique de nos perles de céramique EM »** : diamètre, cuisson, composition, origine, données du fabricant uniquement. Lien vers `/perles-ceramique-em/pack-100-perles/`.
+3. **« Boire l'eau du robinet au bureau : l'équipement simple »** : gourde, carafe, perles, entretien, sans promesse. Lien vers `/perles-ceramique-em/gourde-ecologique/`.
