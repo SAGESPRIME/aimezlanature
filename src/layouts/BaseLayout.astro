@@ -203,7 +203,9 @@ const allSchemas = breadcrumbSchema ? [breadcrumbSchema, ...schemas] : schemas;
     <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/favicon-192.png" />
 
     <!-- Polices auto-hébergées (@fontsource, importées dans global.css) :
          supprime les requêtes render-blocking vers Google Fonts et le

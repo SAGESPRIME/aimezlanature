@@ -17,7 +17,7 @@ const VERSION = `aln-${Date.now().toString(36)}`;
 
 const code = `'use strict';
 const VERSION = '${VERSION}';
-const PRECACHE = ['/hors-ligne/', '/favicon.svg', '/icons/icone-192.png'];
+const PRECACHE = ['/hors-ligne/', '/favicon.ico', '/icons/icone-192.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
