@@ -8,10 +8,12 @@ figure ici ou sur aimezlanature.fr. Dernière mise à jour : 7 décembre 2026.
 - **Nom commercial** : Aimez La Nature (marque INPI n° 4664991)
 - **Société** : SAS Naturalis Vert
 - **Adresse du siège** : 145 rue de Noisy-le-Sec, CS 20008, 93260 Les Lilas, France
-- **SIREN / RCS / TVA** : `[À FOURNIR PAR LE MARCHAND]`
+- **SIREN** : 943 746 636 · **SIRET (siège)** : 943 746 636 00019 · **RCS** : Bobigny · **APE** : 47.91A (Annuaire des entreprises, 07/12/2026)
+- **TVA intracommunautaire** : FR40943746636 (confirmé par le marchand) · **Capital social** : 1 000 €
+- **Société créée le** : 15 avril 2025 (la marque, elle, est déposée depuis 2020)
 - **E-mail** : contact@aimezlanature.fr
 - **Téléphone** : non public (contact par e-mail ou par le formulaire)
-- **Service client** : réponse par e-mail sous 24 h ouvrées. Horaires : `[À CONFIRMER, ex. du lundi au vendredi, 9 h - 18 h]`
+- **Service client** : du lundi au vendredi, 9 h - 18 h ; réponse par e-mail sous 24 h ouvrées
 - **Création** : marque déposée en 2020 ; perles vendues depuis 2019 (à confirmer)
 
 ## Description courte (≤ 160 caractères)

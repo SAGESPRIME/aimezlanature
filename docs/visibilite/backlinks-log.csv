@@ -1,1 +1,4 @@
 date,plateforme,url_publiee,type_de_lien,statut,texte_publie,lien_insere,notes
+2026-12-07,Google Merchant Center,https://merchants.google.com,flux produits,validé (OUI A) — à publier par le marchand,flux https://aimezlanature.fr/flux-google.xml + fiches gratuites,https://aimezlanature.fr/perles-ceramique-em/,
+2026-12-07,Bing Webmaster Tools,https://www.bing.com/webmasters,indexation,validé (OUI B) — à publier par le marchand,import depuis Search Console + sitemap,https://aimezlanature.fr/sitemap-index.xml,
+2026-12-07,LinkedIn (page entreprise),https://www.linkedin.com/company/setup/new,profil,validé (OUI C) — à publier par le marchand,description section 4 de contenus-a-valider.md,https://aimezlanature.fr/a-propos/,URL de la page à noter après création
