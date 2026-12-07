@@ -143,5 +143,46 @@ If you want to try ceramic beads, the usual dose is about 15 per litre, then wai
 
 ---
 
+## Consigne 4 : PagesJaunes (fiche gratuite)
+
+```
+Aide-moi à créer la fiche GRATUITE de mon entreprise sur PagesJaunes / Solocal (https://www.solocal.com, rubrique « Créer ma fiche gratuitement », ou « Inscrire mon entreprise » en bas de https://www.pagesjaunes.fr). Je tape moi-même les mots de passe et les codes de vérification : arrête-toi quand il en faut un.
+
+- Nom affiché : Aimez La Nature
+- SIREN : 943 746 636
+- Activité : choisis la plus proche de « vente à distance / produits écologiques / articles pour la maison » et montre-moi la liste avant de choisir
+- Site web : https://aimezlanature.fr
+- E-mail : contact@aimezlanature.fr
+- Horaires : du lundi au vendredi, 9 h - 18 h
+- Description (copie exacte) : « Aimez La Nature, la marque française des perles de céramique EM et de la gourde en verre, pour boire l'eau du robinet sans plastique. »
+
+Règles : uniquement l'offre gratuite. Refuse toute offre payante, tout essai, tout rendez-vous commercial. Si l'adresse est exigée, arrête-toi et demande-moi quoi indiquer. À la fin, donne-moi l'adresse publique de la fiche.
+```
+
+---
+
+## Consigne 5 : Pinterest (compte pro + épingles)
+
+```
+Aide-moi à créer un compte Pinterest professionnel GRATUIT pour ma marque Aimez La Nature (https://business.pinterest.com → « Créer un compte gratuit »), avec l'e-mail contact@aimezlanature.fr. Je tape moi-même le mot de passe et les codes : arrête-toi quand il en faut un.
+
+1. Profil : nom « Aimez La Nature », site https://aimezlanature.fr, bio : « La marque française des perles de céramique EM et de la gourde en verre, pour boire l'eau du robinet sans plastique. »
+2. Si Pinterest propose de « revendiquer » le site avec une balise HTML ou un fichier : arrête-toi et montre-moi exactement la balise (mon développeur l'ajoutera au site).
+3. Crée un tableau « Eau du robinet & perles de céramique ».
+4. Crée UNE SEULE épingle aujourd'hui (je ferai les autres les jours suivants), à partir de l'adresse ci-dessous, avec l'image que Pinterest propose depuis la page :
+   - Titre : Combien de perles de céramique par litre ?
+   - Description : 15 perles par litre, 30 minutes à une heure : le dosage pour la carafe, la gourde, la bouilloire et le lave-vaisselle.
+   - Lien : https://aimezlanature.fr/blog/combien-de-perles-de-ceramique-par-litre/
+   Montre-moi l'épingle avant de publier et attends ma réponse « PUBLIE ».
+
+Épingles des jours suivants (une par jour, même méthode) :
+- Goût de chlore dans l'eau du robinet : que faire ? — D'où vient le goût de chlore de l'eau du robinet, et les gestes simples pour l'atténuer dans la carafe. — https://aimezlanature.fr/blog/gout-de-chlore-eau-du-robinet/
+- Anti-calcaire naturel pour la bouilloire — Bouilloire, cafetière, machines : limiter le tartre sans produit chimique, avec des gestes simples. — https://aimezlanature.fr/blog/anti-calcaire-naturel-bouilloire/
+- Entretenir ses perles de céramique — Une ébullition de 10 à 15 minutes tous les 3 à 6 mois : la méthode et les erreurs à éviter. — https://aimezlanature.fr/blog/entretenir-perles-de-ceramique/
+- 16 utilisations des perles de céramique EM — Carafe, gourde, bouilloire, lave-vaisselle, lave-linge, fleurs : tous les usages, avec le dosage. — https://aimezlanature.fr/utilisations/
+```
+
+---
+
 Après chaque publication, envoyez l'adresse à Claude Code : il la note dans
 `docs/visibilite/backlinks-log.csv`.
